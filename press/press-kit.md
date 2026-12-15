@@ -1,6 +1,6 @@
 # Thornvale: press kit
 
-(Thornvale is a working title. Contact: see the website's press section.)
+(Thornvale is a working title. Contact: tinderfoxgames@gmail.com)
 
 ## Fact sheet
 - **Game:** Thornvale (working title)

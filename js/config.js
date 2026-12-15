@@ -18,8 +18,8 @@ window.SITE = {
   // While it starts with "#", the button shows a "sign-ups open soon" note instead of leaving the page.
   signupUrl: "https://docs.google.com/forms/d/e/1FAIpQLScQdkDLO5Q0R_6rDHXST3a146wUxLbdEhGh5d-EDM2WDzhEzg/viewform",
 
-  // Press and general contact. Placeholder: use a project address, never a personal one.
-  contactEmail: "press@example.com",
+  // Press and general contact: the studio address, never a personal one.
+  contactEmail: "tinderfoxgames@gmail.com",
 
   // Gameplay videos. Leave src empty to show a "video coming" slot.
   // src can be an .mp4/.webm path (e.g. "media/video/trailer.mp4") or a YouTube embed URL

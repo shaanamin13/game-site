@@ -25,7 +25,7 @@ Look at it locally: `python3 -m http.server 8080`, then open http://127.0.0.1:80
   Its header image is `media/form-banner.png`, rendered from `tools/form-banner.html`:
   `"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new --hide-scrollbars --window-size=1600,400 --allow-file-access-from-files --screenshot=$PWD/media/form-banner.png "file://$PWD/tools/form-banner.html"`.
   Swap it in the form's theme panel (Header), then set the colour back to #e8622c: Forms picks one from the image.
-- **Contact:** set `contactEmail` to a project address (not a personal one).
+- **Contact:** `contactEmail` in `js/config.js` is the studio Gmail (later a domain address; never a personal one).
 - **Press zip:** after changing anything in `press/`, run `./make-press-zip.sh --upload`. The zip isn't committed;
   the page links to the copy on the `press-kit` GitHub release.
 
