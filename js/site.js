@@ -2,9 +2,11 @@
 (function () {
   var S = window.SITE || {};
   var name = S.name || "Thornvale";
+  var studio = S.studio || "Tinderfox Games";
 
   // Name, pitch, contact, year.
   document.querySelectorAll("[data-game]").forEach(function (el) { el.textContent = name; });
+  document.querySelectorAll("[data-studio]").forEach(function (el) { el.textContent = studio; });
   document.title = document.title.replace(/Thornvale/g, name);
   var h1 = document.querySelector("h1.logo"); if (h1) h1.setAttribute("aria-label", name);
   if (S.pitch) document.querySelectorAll("[data-pitch]").forEach(function (el) { el.textContent = S.pitch; });

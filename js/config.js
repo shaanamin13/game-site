@@ -8,6 +8,9 @@
 window.SITE = {
   name: "Thornvale",
 
+  // The studio: shown in the press fact sheet and the footer.
+  studio: "Tinderfox Games",
+
   // One line, used in the hero and the press kit.
   pitch: "A pocket-sized MMO of wolves, loot and the restless dead, built for thumbs and short sessions.",
 

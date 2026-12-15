@@ -4,7 +4,7 @@
 
 ## Fact sheet
 - **Game:** Thornvale (working title)
-- **Developer:** Independent, solo developer
+- **Developer:** Tinderfox Games (independent, solo developer)
 - **Genre:** Mobile MMO: quests, loot, parties, dungeon
 - **Platform:** Android (closed playtest). iOS planned.
 - **Status:** Vertical slice, closed playtest
@@ -40,6 +40,7 @@ At the end of the road waits the Hollow Barrow, a dungeon for one to three playe
 - Companion: Tobin, your first friend in Hearthmoor
 
 ## Credits
+Made by Tinderfox Games.
 Art from the KayKit and Quaternius CC0 collections, with models, textures and UI made in-house in Blender.
 
 ## Files
