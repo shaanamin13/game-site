@@ -49,6 +49,12 @@ embed URL (`https://www.youtube-nocookie.com/embed/ID`). Ways to record:
 - Keep clips short: 30–60 s for the trailer, 20–30 s for combat and the dungeon. Put files in `media/video/`
   and keep each under ~20 MB, or host them on YouTube.
 
+**The teaser** (first slot) is cut from the cinematic shots: render them with `tools/TrailerShots.cs` on a clone,
+`trailer/encode-shots.sh <frames dir>`, then `trailer/make-teaser.sh`. It writes `media/video/teaser.mp4` + `.jpg`
+for the site and a higher-quality master in `trailer/out/` (not committed). Captions and the end card are
+`trailer/cards/card.html`; the shot order, trims and caption text are the plan at the top of `make-teaser.sh`.
+Shot list and recording guide for the other videos: `trailer/SHOTLIST.md`.
+
 ## Hosting
 Live on GitHub Pages: https://shaanamin13.github.io/game-site/ (from `main`, root folder; updates a minute or so after a push).
 

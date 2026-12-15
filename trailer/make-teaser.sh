@@ -1,0 +1,71 @@
+#!/bin/bash
+# Cuts the cinematic teaser (~29 s) from the rendered shots in trailer/shots/ (see encode-shots.sh),
+# with caption cards from trailer/cards/card.html and the game's main theme.
+#   ./trailer/make-teaser.sh [/path/to/thornvale_main_theme.wav]
+# Writes trailer/out/teaser.mp4 (master), media/video/teaser.mp4 (smaller, for the site) and media/video/teaser.jpg.
+set -e
+here="$(cd "$(dirname "$0")" && pwd)"; site="$(dirname "$here")"
+music="${1:-$HOME/wkspaces/mobile-mmo/client/Assets/_Project/Resources/Audio/Music/thornvale_main_theme.wav}"
+chrome="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
+work="$(mktemp -d)"; trap 'rm -rf "$work"' EXIT
+mkdir -p "$here/out" "$site/media/video"
+X=0.4 # crossfade
+
+# shot  start  length  caption line 1 | line 2 (empty = no caption)
+cat > "$work/plan" <<'PLAN'
+bridge        0.5 3.5 A pocket-sized MMO|Built for thumbs and short sessions
+hearthmoor    0.0 3.0 |
+wolfrun       1.0 3.0 Fight side by side|Quests, parties and a friend called Tobin
+camp          1.5 3.0 |
+grizzle       0.0 3.0 Take on the wilds|Wolves, goblins and Old Grizzle
+deadrise      0.5 3.0 The dead rise|World events for everyone nearby
+barrow_reveal 0.0 4.5 Enter the Hollow Barrow|
+throne        1.0 4.0 Bring down the Barrow King|
+PLAN
+
+card() { # name query
+  "$chrome" --headless=new --hide-scrollbars --window-size=1920,1080 --default-background-color=00000000 \
+    --user-data-dir="$work/profile" --virtual-time-budget=3000 --screenshot="$work/$1.png" \
+    "file://$here/cards/card.html?$2" 2>/dev/null </dev/null
+}
+enc() { python3 -c 'import sys,urllib.parse; print(urllib.parse.quote(sys.argv[1]))' "$1"; }
+
+i=0; inputs=""; durs=()
+while read -r id start len rest; do
+  a="${rest%%|*}"; b="${rest#*|}"
+  out="$work/seg$i.mp4"
+  if [ -n "$a" ]; then
+    card "cap$i" "t=caption&a=$(enc "$a")&b=$(enc "$b")"
+    fo=$(python3 -c "print($len-0.9)")
+    ffmpeg -nostdin -loglevel error -y -ss "$start" -t "$len" -i "$here/shots/$id.mp4" -loop 1 -t "$len" -i "$work/cap$i.png" \
+      -filter_complex "[1]format=rgba,fade=t=in:st=0.5:d=0.4:alpha=1,fade=t=out:st=$fo:d=0.4:alpha=1[c];[0][c]overlay=0:0" \
+      -r 30 -c:v libx264 -crf 14 -pix_fmt yuv420p "$out"
+  else
+    ffmpeg -nostdin -loglevel error -y -ss "$start" -t "$len" -i "$here/shots/$id.mp4" -r 30 -c:v libx264 -crf 14 -pix_fmt yuv420p "$out"
+  fi
+  inputs="$inputs -i $out"; durs+=("$len"); i=$((i+1))
+done < "$work/plan"
+
+card end "t=end"
+ffmpeg -nostdin -loglevel error -y -loop 1 -t 5 -i "$work/end.png" -r 30 -c:v libx264 -crf 14 -pix_fmt yuv420p "$work/seg$i.mp4"
+inputs="$inputs -i $work/seg$i.mp4"; durs+=(5)
+
+# Crossfade chain.
+f=""; prev="[0:v]"; off=0; n=${#durs[@]}
+for k in $(seq 1 $((n-1))); do
+  off=$(python3 -c "print(round($off+${durs[$((k-1))]}-$X,3))")
+  [ "$k" -eq $((n-1)) ] && o="[vx]" || o="[x$k]"
+  f="$f${prev}[$k:v]xfade=transition=fade:duration=$X:offset=$off$o;"; prev="[x$k]"
+done
+total=$(python3 -c "print(round($off+${durs[$((n-1))]},3))")
+end=$(python3 -c "print(round($total-1.5,3))")
+ffmpeg -nostdin -loglevel error -y $inputs -i "$music" \
+  -filter_complex "${f}[vx]fade=t=in:d=0.6,fade=t=out:st=$end:d=1.5[v];[$n:a]afade=t=in:d=0.8,afade=t=out:st=$end:d=1.5[a]" \
+  -map "[v]" -map "[a]" -t "$total" -c:v libx264 -preset slow -crf 17 -pix_fmt yuv420p -c:a aac -b:a 192k \
+  -movflags +faststart "$here/out/teaser.mp4"
+
+# Site copy: same 1080p, lighter.
+ffmpeg -nostdin -loglevel error -y -i "$here/out/teaser.mp4" -c:v libx264 -preset slow -crf 25 -pix_fmt yuv420p \
+  -c:a aac -b:a 128k -movflags +faststart "$site/media/video/teaser.mp4"
+ffmpeg -nostdin -loglevel error -y -ss 10.6 -i "$here/out/teaser.mp4" -frames:v 1 -q:v 3 "$site/media/video/teaser.jpg"
+echo "teaser: ${total}s"; ls -la "$here/out/teaser.mp4" "$site/media/video/teaser.mp4" "$site/media/video/teaser.jpg"

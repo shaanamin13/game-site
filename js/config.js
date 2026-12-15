@@ -25,7 +25,7 @@ window.SITE = {
   // src can be an .mp4/.webm path (e.g. "media/video/trailer.mp4") or a YouTube embed URL
   // ("https://www.youtube-nocookie.com/embed/VIDEO_ID").
   videos: [
-    { title: "Gameplay trailer", src: "", poster: "media/shots/deadrise.jpg" },
+    { title: "Teaser", src: "media/video/teaser.mp4", poster: "media/video/teaser.jpg" },
     { title: "Combat: Strike, Grit and abilities", src: "", poster: "media/shots/wolfrun.jpg" },
     { title: "The Hollow Barrow: the Barrow King", src: "", poster: "media/shots/throne.jpg" }
   ]

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<!-- Title cards for the trailers (1920x1080). Rendered by trailer/make-teaser.sh with headless Chrome:
+     card.html?t=caption&a=First line&b=Second line  -> a transparent caption overlay
+     card.html?t=end                                   -> the end card (logo, pitch, playtest) -->
+<html><head><meta charset="utf-8"><style>
+  :root { --wood:#2a1a10; --gold:#f2b544; --ember:#e8622c; --parch:#f1e2bd; --cream:#fff4dc;
+          --round: "ui-rounded","SF Pro Rounded","Arial Rounded MT Bold","Nunito",system-ui,sans-serif; }
+  html, body { margin:0; width:1920px; height:1080px; overflow:hidden; background:transparent; }
+  .cap { position:absolute; left:110px; bottom:120px; font-family:var(--round); }
+  .cap .a { font-weight:800; font-size:78px; color:var(--cream); letter-spacing:.5px;
+            text-shadow:0 5px 0 var(--wood), 0 0 30px rgba(42,26,16,.8); }
+  .cap .b { margin-top:6px; font-weight:800; font-size:44px; color:var(--gold);
+            text-shadow:0 4px 0 var(--wood), 0 0 24px rgba(42,26,16,.85); }
+  .cap .bar { width:140px; height:10px; border-radius:5px; background:var(--ember); margin-bottom:22px;
+              box-shadow:0 4px 0 var(--wood); }
+  .end { position:absolute; inset:0; background:radial-gradient(ellipse at 50% 42%, #4b3220 0%, #2a1a10 70%);
+         display:flex; flex-direction:column; align-items:center; justify-content:center; font-family:var(--round); }
+  .end img { width:980px; filter:drop-shadow(0 10px 0 rgba(0,0,0,.35)); }
+  .end .p { margin-top:34px; font-weight:800; font-size:50px; color:var(--parch); text-align:center; white-space:nowrap; }
+  .end .pill { margin-top:56px; padding:22px 54px; border-radius:60px; background:var(--ember); color:var(--cream);
+               font-weight:800; font-size:52px; box-shadow:0 8px 0 #8a3414; }
+  .end .s { position:absolute; bottom:56px; font-weight:800; font-size:34px; color:var(--gold); opacity:.85; }
+</style></head><body>
+<script>
+  var q = new URLSearchParams(location.search);
+  if (q.get("t") === "end") {
+    document.body.innerHTML = '<div class="end"><img src="../../press/logo/logo.svg" alt="">' +
+      '<div class="p">A pocket-sized MMO of wolves, loot and the restless dead.</div>' +
+      '<div class="pill">Android playtest · sign up now</div><div class="s">Tinderfox Games</div></div>';
+  } else {
+    var d = document.createElement("div"); d.className = "cap";
+    d.innerHTML = '<div class="bar"></div><div class="a"></div>' + (q.get("b") ? '<div class="b"></div>' : "");
+    d.querySelector(".a").textContent = q.get("a") || "";
+    if (q.get("b")) d.querySelector(".b").textContent = q.get("b");
+    document.body.appendChild(d);
+  }
+</script>
+</body></html>
