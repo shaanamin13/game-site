@@ -13,7 +13,7 @@ window.SITE = {
 
   // Playtest sign-up. Placeholder for now: put a form link here (Google Form, Tally, ...).
   // While it starts with "#", the button shows a "sign-ups open soon" note instead of leaving the page.
-  signupUrl: "#signup-soon",
+  signupUrl: "https://docs.google.com/forms/d/e/1FAIpQLScQdkDLO5Q0R_6rDHXST3a146wUxLbdEhGh5d-EDM2WDzhEzg/viewform",
 
   // Press and general contact. Placeholder: use a project address, never a personal one.
   contactEmail: "press@example.com",

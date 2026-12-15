@@ -19,8 +19,9 @@ make-press-zip.sh   rebuilds press/press-kit.zip; --upload replaces it on the pr
 Look at it locally: `python3 -m http.server 8080`, then open http://127.0.0.1:8080.
 
 ## Before it goes live
-- **Sign-up link:** set `signupUrl` in `js/config.js` (a Google Form or Tally form). Ask for the Google account
-  email, since Play internal testing adds testers by email. Until it's set, the buttons show "sign-ups open soon".
+- **Sign-up link:** `signupUrl` in `js/config.js` points at the Google Form "Thornvale playtest sign-up" (in the
+  owner's Drive; responses under its Responses tab). It collects the Play Store email, since Play internal testing
+  adds testers by email. Set it back to a `#` value and the buttons show "sign-ups open soon" instead.
 - **Contact:** set `contactEmail` to a project address (not a personal one).
 - **Press zip:** after changing anything in `press/`, run `./make-press-zip.sh --upload`. The zip isn't committed;
   the page links to the copy on the `press-kit` GitHub release.
