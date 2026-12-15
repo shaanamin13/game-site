@@ -52,6 +52,6 @@ embed URL (`https://www.youtube-nocookie.com/embed/ID`). Ways to record:
 
 ## Where the images came from
 Captured in Unity batch mode on a scratch clone of `client/` (never the open project): `FirePreview.CaptureSceneryFromArgs`
-(landmark and river shots), `HudPreview.CaptureFromArgs -hudPage bag|quests` (UI), and `WebsiteShots.CaptureFromArgs -siteOut /abs/dir` (in the game repo's `client/Assets/_Project/Editor`), which
+(landmark and river shots), `HudPreview.CaptureFromArgs -hudPage bag|quests` (UI), and `WebsiteShots.CaptureFromArgs -siteOut /abs/dir` (`tools/WebsiteShots.cs`: copy it into the clone's `Assets/_Project/Editor`, never into the open project), which
 posed the mob and Player prefabs (and Tobin from the scene) in the dressed zone and the Hollow Barrow, and rendered
 cut-outs on a transparent background. Recapture after big art changes.
