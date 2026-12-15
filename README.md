@@ -22,6 +22,9 @@ Look at it locally: `python3 -m http.server 8080`, then open http://127.0.0.1:80
 - **Sign-up link:** `signupUrl` in `js/config.js` points at the Google Form "Thornvale playtest sign-up" (in the
   owner's Drive; responses under its Responses tab). It collects the Play Store email, since Play internal testing
   adds testers by email. Set it back to a `#` value and the buttons show "sign-ups open soon" instead.
+  Its header image is `media/form-banner.png`, rendered from `tools/form-banner.html`:
+  `"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new --hide-scrollbars --window-size=1600,400 --allow-file-access-from-files --screenshot=$PWD/media/form-banner.png "file://$PWD/tools/form-banner.html"`.
+  Swap it in the form's theme panel (Header), then set the colour back to #e8622c: Forms picks one from the image.
 - **Contact:** set `contactEmail` to a project address (not a personal one).
 - **Press zip:** after changing anything in `press/`, run `./make-press-zip.sh --upload`. The zip isn't committed;
   the page links to the copy on the `press-kit` GitHub release.

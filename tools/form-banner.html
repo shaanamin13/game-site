@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<!-- Header image for the Google Form (1600x400). Render: see README "Sign-up form". -->
+<html><head><meta charset="utf-8"><style>
+  html, body { margin: 0; width: 1600px; height: 400px; overflow: hidden; background: #2a1a10; }
+  .bg { position: absolute; inset: -20px; background: url(../media/shots/river_bridge.jpg) center 60% / cover;
+        filter: saturate(1.2) blur(4px); }
+  .shade { position: absolute; inset: 0;
+    background: linear-gradient(90deg, rgba(42,26,16,.95) 0%, rgba(42,26,16,.8) 40%, rgba(42,26,16,.15) 78%),
+                linear-gradient(0deg, rgba(42,26,16,.65), transparent 45%); }
+  .logo { position: absolute; left: 90px; top: 70px; width: 640px; }
+  .tag { position: absolute; left: 112px; top: 248px; font: 800 44px "Arial Rounded MT Bold", ui-rounded, "Nunito", sans-serif;
+         color: #f1e2bd; letter-spacing: .5px; text-shadow: 0 3px 0 #2a1a10; }
+  .tag b { color: #e8622c; }
+  img.s { position: absolute; filter: drop-shadow(0 8px 0 rgba(42,26,16,.55)); }
+  .wolf { height: 250px; right: 520px; bottom: -10px; }
+  .tobin { height: 230px; right: 330px; bottom: 6px; }
+  .hero { height: 380px; right: 40px; bottom: -40px; }
+  .coin { position: absolute; width: 46px; height: 46px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #ffe08a, #f2b544 55%, #b9771a);
+          box-shadow: 0 0 0 4px #2a1a10; }
+</style></head><body>
+  <div class="bg"></div><div class="shade"></div>
+  <img class="logo" src="../press/logo/logo.svg" alt="">
+  <div class="tag">Playtest sign-up <b>·</b> Android</div>
+  <div class="coin" style="left:760px; top:70px"></div>
+  <div class="coin" style="left:830px; top:150px; width:32px; height:32px"></div>
+  <img class="s wolf" src="../media/stickers/thornwolf_attack.png" alt="">
+  <img class="s tobin" src="../media/stickers/tobin_attack.png" alt="">
+  <img class="s hero" src="../media/stickers/warrior_epic_attack.png" alt="">
+</body></html>
