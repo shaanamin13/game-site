@@ -1,0 +1,57 @@
+# Game site and press kit
+
+The marketing site for the game (working title Thornvale), kept apart from the game repo `mobile-mmo`.
+
+One static page: plain HTML, CSS and a little JavaScript, no build step. It is for recruiting playtesters and for press.
+
+```
+index.html          the page
+css/site.css        all styling
+js/config.js        name, pitch, sign-up link, contact, videos  ← edit this
+js/site.js          fills the page from config.js, plus the small animations
+media/shots/        web-size screenshots (JPEG)
+media/stickers/     creature and hero cut-outs (transparent PNG)
+media/icons/        item and ability icons from Resources/Icons
+press/              press kit: screenshots (full PNG), logo, app icon, press-kit.md
+make-press-zip.sh   rebuilds press/press-kit.zip (not committed: it doubles the size)
+```
+
+Look at it locally: `python3 -m http.server 8080`, then open http://127.0.0.1:8080.
+
+## Before it goes live
+- **Sign-up link:** set `signupUrl` in `js/config.js` (a Google Form or Tally form). Ask for the Google account
+  email, since Play internal testing adds testers by email. Until it's set, the buttons show "sign-ups open soon".
+- **Contact:** set `contactEmail` to a project address (not a personal one).
+- **Press zip:** run `./make-press-zip.sh` after changing anything in `press/`.
+
+## Renaming the game (#19)
+Change `name` in `js/config.js`: headings, the logo, the page title and the press text follow it. The HTML also has
+"Thornvale" as plain text so it reads without JavaScript and in link previews; to change that too:
+
+```
+grep -rl Thornvale . --include=*.html --include=*.md --include=*.svg | xargs sed -i '' 's/Thornvale/NewName/g'
+```
+
+Then run `./make-press-zip.sh`. Place names like "Thornvale" for the zone are the same word today, so read the diff.
+
+## Videos
+The page has three marked video slots (`videos` in `js/config.js`). Each takes an `.mp4`/`.webm` path or a YouTube
+embed URL (`https://www.youtube-nocookie.com/embed/ID`). Ways to record:
+- **Phone (best for "real" feel):** Android's built-in screen recorder (Quick Settings → Screen record) on the
+  playtest build. Turn on "show touches" so viewers see the taps.
+- **Unity Recorder** (package `com.unity.recorder`, a download, so add it yourself): Window → General → Recorder,
+  a Movie recorder at 1920×1080, 30 or 60 fps, MP4, while in Play mode. Good for clean trailer shots.
+- Keep clips short: 30–60 s for the trailer, 20–30 s for combat and the dungeon. Put files in `media/video/`
+  and keep each under ~20 MB, or host them on YouTube.
+
+## Hosting
+- **VPS behind Caddy:** copy the folder to the server and add a site block, for example
+  `play.example.com { root * /srv/website  file_server }`. Caddy handles HTTPS.
+- **GitHub Pages:** serve this folder from a branch or with an Actions workflow. Paths are all relative, so it works
+  from a sub-path too.
+
+## Where the images came from
+Captured in Unity batch mode on a scratch clone of `client/` (never the open project): `FirePreview.CaptureSceneryFromArgs`
+(landmark and river shots), `HudPreview.CaptureFromArgs -hudPage bag|quests` (UI), and `WebsiteShots.CaptureFromArgs -siteOut /abs/dir` (in the game repo's `client/Assets/_Project/Editor`), which
+posed the mob and Player prefabs (and Tobin from the scene) in the dressed zone and the Hollow Barrow, and rendered
+cut-outs on a transparent background. Recapture after big art changes.

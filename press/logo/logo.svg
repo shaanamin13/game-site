@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 220" width="900" height="220">
+  <!-- Wordmark. The game name is not final (#19): edit the text in all three <text> elements. -->
+  <g font-family="'Arial Rounded MT Bold','SF Pro Rounded',ui-rounded,'Nunito',sans-serif" font-weight="900" font-size="150" text-anchor="middle" transform="rotate(-2 450 110)">
+    <text x="450" y="168" fill="#2a1a10" stroke="#2a1a10" stroke-width="14" stroke-linejoin="round">Thornvale</text>
+    <text x="450" y="156" fill="#8a5410" stroke="#2a1a10" stroke-width="10" stroke-linejoin="round">Thornvale</text>
+    <text x="450" y="150" fill="#f2b544">Thornvale</text>
+  </g>
+</svg>
