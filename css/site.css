@@ -256,7 +256,7 @@ p.copyable { padding: 12px 14px; }
 .foot { position: relative; text-align: center; padding: 70px 20px 40px; font-size: .9rem; opacity: .85; }
 .foot-wolf { width: 90px; margin: 0 auto 6px; animation: peek 6s ease-in-out infinite; }
 
-.toast { position: fixed; left: 50%; bottom: 28px; transform: translate(-50%, 140%); background: var(--cream); color: var(--wood);
+.toast { position: fixed; left: 50%; bottom: 28px; transform: translate(-50%, calc(100% + 40px)); background: var(--cream); color: var(--wood);
   font: 800 1rem var(--round); padding: 12px 22px; border-radius: 16px; border: 3px solid var(--wood); box-shadow: 0 5px 0 var(--wood);
   transition: transform .3s cubic-bezier(.3,1.6,.5,1); z-index: 80; }
 .toast.show { transform: translate(-50%, 0); }
@@ -318,3 +318,18 @@ p.copyable { padding: 12px 14px; }
   .classes figcaption { font-size: .95rem; }
   .card img { width: 120px; height: 120px; }
 }
+
+/* ---------- terms and privacy pages ---------- */
+.legal { padding: 110px 20px 20px; }
+.legal article { max-width: 760px; margin: 0 auto; background: var(--parch); color: var(--ink); border-radius: 22px;
+  padding: 44px 48px; box-shadow: 0 8px 0 var(--parch-2), 0 18px 40px rgba(0,0,0,.35); line-height: 1.65; }
+.legal h1 { font-size: 2.4rem; color: var(--wood); margin-bottom: .1em; }
+.legal h2 { font-size: 1.35rem; color: #b8461a; margin: 1.8em 0 .4em; }
+.legal h3 { font-size: 1.08rem; margin: 1.3em 0 .3em; }
+.legal .updated { margin: 0 0 1.4em; font-size: .9rem; opacity: .7; }
+.legal .lead { font-size: 1.08rem; background: rgba(255,255,255,.45); border-left: 5px solid var(--gold);
+  padding: 14px 18px; border-radius: 10px; }
+.legal ul { padding-left: 1.2em; } .legal li { margin: .35em 0; }
+.legal a { color: #b8461a; }
+.foot a { color: var(--gold); }
+@media (max-width: 560px) { .legal { padding-top: 90px; } .legal article { padding: 28px 22px; } .legal h1 { font-size: 1.9rem; } }
