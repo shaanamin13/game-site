@@ -36,7 +36,7 @@ namespace Thornvale.EditorTools
 
         static string Arg(string[] a, string n, string f) { int i = System.Array.IndexOf(a, n); return i >= 0 && i + 1 < a.Length ? a[i + 1] : f; }
 
-        static void Dress()
+        internal static void Dress()
         {
             EditorSceneManager.OpenScene("Assets/_Project/Scenes/Thornvale_Test.unity", OpenSceneMode.Single);
             Carcasses.ReplaceBonePiles();
@@ -51,8 +51,20 @@ namespace Thornvale.EditorTools
         // ---------- poses ----------
         static void Pose(GameObject go, string want, float frac)
         {
+            var (an, clip, stateName) = Clip(go, want);
+            if (clip == null) return;
+            if (!AnimationMode.InAnimationMode()) AnimationMode.StartAnimationMode();
+            AnimationMode.BeginSampling();
+            AnimationMode.SampleAnimationClip(an.gameObject, clip, clip.length * frac);
+            AnimationMode.EndSampling();
+            Debug.Log($"[WebsiteShots] {go.name} posed {stateName} @{frac}");
+        }
+
+        /// <summary>The clip of the first Animator state whose name contains one of `want` ("attack|chop"), else Locomotion.</summary>
+        internal static (Animator, AnimationClip, string) Clip(GameObject go, string want)
+        {
             var an = go.GetComponentInChildren<Animator>(true);
-            if (an == null || an.runtimeAnimatorController == null) return;
+            if (an == null || an.runtimeAnimatorController == null) return (null, null, null);
             var ac = an.runtimeAnimatorController as UnityEditor.Animations.AnimatorController;
             if (ac == null && an.runtimeAnimatorController is AnimatorOverrideController ov) ac = ov.runtimeAnimatorController as UnityEditor.Animations.AnimatorController;
             UnityEditor.Animations.ChildAnimatorState[] states = ac != null ? AllStates(ac.layers[0].stateMachine) : new UnityEditor.Animations.ChildAnimatorState[0];
@@ -64,16 +76,10 @@ namespace Thornvale.EditorTools
                     if (cs.state.name.ToLower().Contains(w)) { st = cs.state; break; }
                 if (st != null) break;
             }
-            if (st == null) { Debug.LogWarning($"[WebsiteShots] no state {want} on {go.name}: " + string.Join(",", states.Select(x => x.state.name))); return; }
+            if (st == null) { Debug.LogWarning($"[WebsiteShots] no state {want} on {go.name}: " + string.Join(",", states.Select(x => x.state.name))); return (an, null, null); }
             Motion mo = st.motion;
             while (mo is UnityEditor.Animations.BlendTree bt && bt.children.Length > 0) mo = bt.children[0].motion;
-            var clip = mo as AnimationClip;
-            if (clip == null) return;
-            if (!AnimationMode.InAnimationMode()) AnimationMode.StartAnimationMode();
-            AnimationMode.BeginSampling();
-            AnimationMode.SampleAnimationClip(an.gameObject, clip, clip.length * frac);
-            AnimationMode.EndSampling();
-            Debug.Log($"[WebsiteShots] {go.name} posed {st.name} @{frac}");
+            return (an, mo as AnimationClip, st.name);
         }
 
         static UnityEditor.Animations.ChildAnimatorState[] AllStates(UnityEditor.Animations.AnimatorStateMachine sm)
@@ -83,7 +89,7 @@ namespace Thornvale.EditorTools
             return list.ToArray();
         }
 
-        static GameObject Mob(string prefab, Vector3 at, float yaw, string pose = "idle", float frac = 0.1f, float scale = 1f)
+        internal static GameObject Mob(string prefab, Vector3 at, float yaw, string pose = "idle", float frac = 0.1f, float scale = 1f)
         {
             var p = AssetDatabase.LoadAssetAtPath<GameObject>($"Assets/_Project/Prefabs/{prefab}.prefab");
             if (p == null) { Debug.LogError("[WebsiteShots] no prefab " + prefab); return null; }
@@ -94,7 +100,7 @@ namespace Thornvale.EditorTools
             return go;
         }
 
-        static GameObject Hero(string cls, string gear, Vector3 at, float yaw, string pose = "idle", float frac = 0.1f, string body = null)
+        internal static GameObject Hero(string cls, string gear, Vector3 at, float yaw, string pose = "idle", float frac = 0.1f, string body = null)
         {
             var go = Mob("Player", at, yaw, "idle", 0.1f);
             var v = go.GetComponent<EquipmentVisuals>();
@@ -105,8 +111,8 @@ namespace Thornvale.EditorTools
             return go;
         }
 
-        const string Epic = "barrow_kings_crown,barrow_kings_mantle,barrow_kings_hauberk,barrow_kings_legguards,barrow_kings_cleaver,barrow_kings_aegis";
-        const string Guard = "hearthmoor_guard_helm,hearthmoor_guard_cuirass,hearthmoor_guard_legplates,hearthmoor_guard_blade";
+        internal const string Epic = "barrow_kings_crown,barrow_kings_mantle,barrow_kings_hauberk,barrow_kings_legguards,barrow_kings_cleaver,barrow_kings_aegis";
+        internal const string Guard = "hearthmoor_guard_helm,hearthmoor_guard_cuirass,hearthmoor_guard_legplates,hearthmoor_guard_blade";
 
         // ---------- cut-outs ----------
         static void Cutouts()
