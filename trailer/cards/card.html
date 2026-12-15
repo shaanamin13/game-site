@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<!-- Title cards for the trailers (1920x1080). Rendered by trailer/make-teaser.sh with headless Chrome:
+<!-- Title cards for the trailers (1920x1080, or 1080x1920 for vertical: the layout follows the window shape). Rendered by trailer/make-teaser.sh with headless Chrome:
      card.html?t=caption&a=First line&b=Second line  -> a transparent caption overlay
      card.html?t=end                                   -> the end card (logo, pitch, playtest) -->
 <html><head><meta charset="utf-8"><style>
   :root { --wood:#2a1a10; --gold:#f2b544; --ember:#e8622c; --parch:#f1e2bd; --cream:#fff4dc;
           --round: "ui-rounded","SF Pro Rounded","Arial Rounded MT Bold","Nunito",system-ui,sans-serif; }
-  html, body { margin:0; width:1920px; height:1080px; overflow:hidden; background:transparent; }
+  html, body { margin:0; width:100vw; height:100vh; overflow:hidden; background:transparent; }
   .cap { position:absolute; left:110px; bottom:120px; font-family:var(--round); }
   .cap .a { font-weight:800; font-size:78px; color:var(--cream); letter-spacing:.5px;
             text-shadow:0 5px 0 var(--wood), 0 0 30px rgba(42,26,16,.8); }
@@ -20,14 +20,28 @@
   .end .pill { margin-top:56px; padding:22px 54px; border-radius:60px; background:var(--ember); color:var(--cream);
                font-weight:800; font-size:52px; box-shadow:0 8px 0 #8a3414; }
   .end .s { position:absolute; bottom:56px; font-weight:800; font-size:34px; color:var(--gold); opacity:.85; }
+  /* Vertical: captions centred in the sky near the top; nothing in the bottom fifth, where apps put their own UI. */
+  .v .cap { left:60px; right:60px; bottom:auto; top:300px; text-align:center; }
+  .v .cap .bar { margin:0 auto 26px; }
+  .v .cap .a { font-size:92px; line-height:1.08; }
+  .v .cap .b { font-size:46px; line-height:1.2; margin-top:14px; }
+  .v .shade { position:absolute; left:0; right:0; top:0; height:900px;
+              background:linear-gradient(rgba(26,16,10,.72) 0%, rgba(26,16,10,.5) 45%, rgba(26,16,10,0) 100%); }
+  .v .end { justify-content:flex-start; padding-top:430px; box-sizing:border-box; }
+  .v .end img { width:900px; }
+  .v .end .p { white-space:normal; max-width:880px; font-size:58px; line-height:1.25; }
+  .v .end .pill { font-size:54px; padding:24px 50px; }
+  .v .end .s { position:static; margin-top:60px; font-size:40px; }
 </style></head><body>
 <script>
   var q = new URLSearchParams(location.search);
+  if (innerHeight > innerWidth) document.documentElement.className = "v";
   if (q.get("t") === "end") {
     document.body.innerHTML = '<div class="end"><img src="../../press/logo/logo.svg" alt="">' +
       '<div class="p">A pocket-sized MMO of wolves, loot and the restless dead.</div>' +
       '<div class="pill">Android playtest · sign up now</div><div class="s">Tinderfox Games</div></div>';
   } else {
+    if (document.documentElement.className === "v") { var sh = document.createElement("div"); sh.className = "shade"; document.body.appendChild(sh); }
     var d = document.createElement("div"); d.className = "cap";
     d.innerHTML = '<div class="bar"></div><div class="a"></div>' + (q.get("b") ? '<div class="b"></div>' : "");
     d.querySelector(".a").textContent = q.get("a") || "";

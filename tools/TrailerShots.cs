@@ -16,7 +16,9 @@ namespace Thornvale.EditorTools
     /// and the Hollow Barrow, with characters looping their animations, rendered frame by frame to JPGs that ffmpeg joins
     /// (game-site trailer/render.sh). Batch mode, on a clone (copy this and WebsiteShots.cs into Assets/_Project/Editor):
     ///   Unity -batchmode -quit -projectPath client -executeMethod Thornvale.EditorTools.TrailerShots.RenderFromArgs
-    ///         -trailerOut /abs/dir [-trailerOnly bridge,camp] [-trailerFps 30] [-trailerKeys]
+    ///         -trailerOut /abs/dir [-trailerOnly bridge,camp] [-trailerFps 30] [-trailerKeys] [-trailerSize 1080x1920]
+    /// -trailerSize 1080x1920 renders the same moves for vertical video: the field of view widens so a shot keeps
+    /// most of its width (the landscape vertical angle x 1.15 becomes the portrait horizontal angle).
     /// -trailerKeys renders only the first, middle and last frame of each shot, to check framing quickly.
     /// Output: dir/&lt;shot&gt;/f0000.jpg ...
     /// </summary>
@@ -26,7 +28,8 @@ namespace Thornvale.EditorTools
         static int fps = 30;
         static bool keysOnly;
         static HashSet<string> only;
-        const int W = 1920, H = 1080;
+        static int W = 1920, H = 1080;
+        static bool Portrait => H > W;
 
         class Actor
         {
@@ -51,6 +54,8 @@ namespace Thornvale.EditorTools
             outDir = Arg(a, "-trailerOut", Path.GetFullPath("trailer_shots"));
             fps = int.Parse(Arg(a, "-trailerFps", "30"));
             keysOnly = Array.IndexOf(a, "-trailerKeys") >= 0;
+            var size = Arg(a, "-trailerSize", "1920x1080").Split('x');
+            W = int.Parse(size[0]); H = int.Parse(size[1]);
             var o = Arg(a, "-trailerOnly", "");
             only = o.Length > 0 ? new HashSet<string>(o.Split(',')) : null;
             Directory.CreateDirectory(outDir);
@@ -312,7 +317,7 @@ namespace Thornvale.EditorTools
                 var c = path(frames > 1 ? (float)f / (frames - 1) : 0f);
                 cam.transform.position = c.pos;
                 cam.transform.LookAt(c.look);
-                cam.fieldOfView = c.fov;
+                cam.fieldOfView = Portrait ? Camera.HorizontalToVerticalFieldOfView(c.fov * 1.15f, (float)W / H) : c.fov;
                 cam.Render();
                 if (f == list[0]) cam.Render(); // a single first render in batch mode can bind one texture to every draw
                 RenderTexture.active = rt;
