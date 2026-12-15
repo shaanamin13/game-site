@@ -13,7 +13,7 @@ media/shots/        web-size screenshots (JPEG)
 media/stickers/     creature and hero cut-outs (transparent PNG)
 media/icons/        item and ability icons from Resources/Icons
 press/              press kit: screenshots (full PNG), logo, app icon, press-kit.md
-make-press-zip.sh   rebuilds press/press-kit.zip (not committed: it doubles the size)
+make-press-zip.sh   rebuilds press/press-kit.zip; --upload replaces it on the press-kit release
 ```
 
 Look at it locally: `python3 -m http.server 8080`, then open http://127.0.0.1:8080.
@@ -22,7 +22,8 @@ Look at it locally: `python3 -m http.server 8080`, then open http://127.0.0.1:80
 - **Sign-up link:** set `signupUrl` in `js/config.js` (a Google Form or Tally form). Ask for the Google account
   email, since Play internal testing adds testers by email. Until it's set, the buttons show "sign-ups open soon".
 - **Contact:** set `contactEmail` to a project address (not a personal one).
-- **Press zip:** run `./make-press-zip.sh` after changing anything in `press/`.
+- **Press zip:** after changing anything in `press/`, run `./make-press-zip.sh --upload`. The zip isn't committed;
+  the page links to the copy on the `press-kit` GitHub release.
 
 ## Renaming the game (#19)
 Change `name` in `js/config.js`: headings, the logo, the page title and the press text follow it. The HTML also has
@@ -32,7 +33,7 @@ Change `name` in `js/config.js`: headings, the logo, the page title and the pres
 grep -rl Thornvale . --include=*.html --include=*.md --include=*.svg | xargs sed -i '' 's/Thornvale/NewName/g'
 ```
 
-Then run `./make-press-zip.sh`. Place names like "Thornvale" for the zone are the same word today, so read the diff.
+Then run `./make-press-zip.sh --upload`. Place names like "Thornvale" for the zone are the same word today, so read the diff.
 
 ## Videos
 The page has three marked video slots (`videos` in `js/config.js`). Each takes an `.mp4`/`.webm` path or a YouTube
@@ -45,6 +46,8 @@ embed URL (`https://www.youtube-nocookie.com/embed/ID`). Ways to record:
   and keep each under ~20 MB, or host them on YouTube.
 
 ## Hosting
+Live on GitHub Pages: https://shaanamin13.github.io/game-site/ (from `main`, root folder; updates a minute or so after a push).
+
 - **VPS behind Caddy:** copy the folder to the server and add a site block, for example
   `play.example.com { root * /srv/website  file_server }`. Caddy handles HTTPS.
 - **GitHub Pages:** serve this folder from a branch or with an Actions workflow. Paths are all relative, so it works
