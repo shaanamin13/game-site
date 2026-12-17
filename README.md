@@ -14,6 +14,7 @@ media/stickers/     creature and hero cut-outs (transparent PNG)
 media/icons/        item and ability icons from Resources/Icons
 press/              press kit: screenshots (full PNG), logo, app icon, press-kit.md
 make-press-zip.sh   rebuilds press/press-kit.zip; --upload replaces it on the press-kit release
+tools/playtest-invites/  Apps Script for the sign-up Sheet: tick Invite → Firebase test invite (README inside)
 ```
 
 Look at it locally: `python3 -m http.server 8080`, then open http://127.0.0.1:8080.
