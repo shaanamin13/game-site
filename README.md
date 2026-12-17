@@ -26,6 +26,10 @@ Look at it locally: `python3 -m http.server 8080`, then open http://127.0.0.1:80
   Its header image is `media/form-banner.png`, rendered from `tools/form-banner.html`:
   `"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new --hide-scrollbars --window-size=1600,400 --allow-file-access-from-files --screenshot=$PWD/media/form-banner.png "file://$PWD/tools/form-banner.html"`.
   Swap it in the form's theme panel (Header), then set the colour back to #e8622c: Forms picks one from the image.
+- **Link preview** (Discord, Messages): the `og:`/`twitter:` tags in `index.html` (absolute URLs only) and
+  `media/share-card.jpg` (1200x630), rendered from `tools/share-card.html`:
+  `"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new --hide-scrollbars --window-size=1200,630 --allow-file-access-from-files --screenshot=/tmp/card.png "file://$PWD/tools/share-card.html" && sips -s format jpeg -s formatOptions 85 /tmp/card.png --out media/share-card.jpg`.
+  Apps cache previews: paste the link with `?v=2` (any new value) to see a change.
 - **Contact:** `contactEmail` in `js/config.js` is the studio Gmail (later a domain address; never a personal one).
 - **Press zip:** after changing anything in `press/`, run `./make-press-zip.sh --upload`. The zip isn't committed;
   the page links to the copy on the `press-kit` GitHub release.

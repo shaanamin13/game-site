@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<!-- Link preview image (Discord, Messages, ...): 1200x630. Render: see README "Link preview". Keep text inside the middle
+     ~1100x560: some apps trim the edges. -->
+<html><head><meta charset="utf-8"><style>
+  html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; background: #2a1a10; }
+  .bg { position: absolute; inset: -20px; background: url(../media/shots/deadrise.jpg) center 55% / cover;
+        filter: saturate(1.15) blur(3px); }
+  .shade { position: absolute; inset: 0;
+    background: linear-gradient(90deg, rgba(42,26,16,.96) 0%, rgba(42,26,16,.85) 42%, rgba(42,26,16,.1) 80%),
+                linear-gradient(0deg, rgba(42,26,16,.7), transparent 50%); }
+  .logo { position: absolute; left: 62px; top: 92px; width: 620px; }
+  .pitch { position: absolute; left: 86px; top: 270px; width: 640px;
+           font: 800 38px/1.2 "Arial Rounded MT Bold", ui-rounded, "Nunito", sans-serif;
+           color: #f1e2bd; text-shadow: 0 3px 0 #2a1a10; }
+  .cta { position: absolute; left: 86px; top: 430px; padding: 18px 34px; border-radius: 40px;
+         background: #e8622c; color: #fff7e6; box-shadow: 0 0 0 5px #2a1a10, 0 9px 0 5px rgba(42,26,16,.6);
+         font: 800 34px "Arial Rounded MT Bold", ui-rounded, "Nunito", sans-serif; letter-spacing: .3px; }
+  img.s { position: absolute; filter: drop-shadow(0 9px 0 rgba(42,26,16,.55)); }
+  .wolf { height: 270px; right: 300px; bottom: 20px; }
+  .tobin { height: 250px; right: 205px; bottom: 30px; }
+  .hero { height: 480px; right: 10px; bottom: -30px; }
+  .coin { position: absolute; width: 46px; height: 46px; border-radius: 50%;
+          background: radial-gradient(circle at 35% 35%, #ffe08a, #f2b544 55%, #b9771a); box-shadow: 0 0 0 4px #2a1a10; }
+</style></head><body>
+  <div class="bg"></div><div class="shade"></div>
+  <img class="logo" src="../press/logo/logo.svg" alt="">
+  <div class="pitch">A pocket-sized MMO of wolves, loot and the restless dead.</div>
+  <div class="cta">Join the Android playtest</div>
+  <div class="coin" style="left:640px; top:110px"></div>
+  <div class="coin" style="left:700px; top:190px; width:32px; height:32px"></div>
+  <img class="s wolf" src="../media/stickers/thornwolf_attack.png" alt="">
+  <img class="s tobin" src="../media/stickers/tobin_attack.png" alt="">
+  <img class="s hero" src="../media/stickers/warrior_epic_attack.png" alt="">
+</body></html>
