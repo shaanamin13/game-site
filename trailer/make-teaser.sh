@@ -1,5 +1,5 @@
 #!/bin/bash
-# Cuts the cinematic teaser (~29 s) from the rendered shots in trailer/shots/ (see encode-shots.sh),
+# Cuts the cinematic teaser (~35 s; clean shots alternate with *_hud ones: the game camera, HUD and numbers) from the rendered shots in trailer/shots/ (see encode-shots.sh),
 # with caption cards from trailer/cards/card.html and the game's main theme.
 #   ./trailer/make-teaser.sh [--vertical] [/path/to/thornvale_main_theme.wav]
 # Writes trailer/out/teaser.mp4 (master), media/video/teaser.mp4 (smaller, for the site) and media/video/teaser.jpg.
@@ -21,11 +21,14 @@ cat > "$work/plan" <<'PLAN'
 bridge        0.5 3.5 A pocket-sized MMO|Built for thumbs and short sessions
 hearthmoor    0.0 3.0 |
 wolfrun       1.0 3.0 Fight side by side|Quests, parties and a friend called Tobin
-camp          1.5 3.0 |
+camp_hud      1.0 2.5 |
+magic         0.3 4.0 Three classes, real magic|Steel, ember and hearth-light
 grizzle       0.0 3.0 Take on the wilds|Wolves, goblins and Old Grizzle
+grizzle_hud   1.2 2.5 |
 deadrise      0.5 3.0 The dead rise|World events for everyone nearby
-barrow_reveal 0.0 4.5 Enter the Hollow Barrow|
-throne        1.0 4.0 Bring down the Barrow King|
+barrow_reveal 0.0 4.0 Enter the Hollow Barrow|
+throne_hud    1.5 2.5 |
+throne        1.5 3.5 Bring down the Barrow King|
 PLAN
 
 card() { # name query
@@ -37,6 +40,7 @@ enc() { python3 -c 'import sys,urllib.parse; print(urllib.parse.quote(sys.argv[1
 
 i=0; inputs=""; durs=()
 while read -r id start len rest; do
+  [ -f "$shots/$id.mp4" ] || { echo "no $id.mp4 here: skipped"; continue; }
   a="${rest%%|*}"; b="${rest#*|}"
   out="$work/seg$i.mp4"
   if [ -n "$a" ]; then

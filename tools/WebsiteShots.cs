@@ -79,7 +79,10 @@ namespace Thornvale.EditorTools
             if (st == null) { Debug.LogWarning($"[WebsiteShots] no state {want} on {go.name}: " + string.Join(",", states.Select(x => x.state.name))); return (an, null, null); }
             Motion mo = st.motion;
             while (mo is UnityEditor.Animations.BlendTree bt && bt.children.Length > 0) mo = bt.children[0].motion;
-            return (an, mo as AnimationClip, st.name);
+            var clip = mo as AnimationClip;
+            // Emberwright and Hearthkeeper cast through their class's override controller (EquipmentVisuals.ApplyClass).
+            if (clip != null && an.runtimeAnimatorController is AnimatorOverrideController over && over[clip] != null) clip = over[clip];
+            return (an, clip, st.name);
         }
 
         static UnityEditor.Animations.ChildAnimatorState[] AllStates(UnityEditor.Animations.AnimatorStateMachine sm)
