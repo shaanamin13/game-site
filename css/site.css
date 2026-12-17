@@ -316,12 +316,20 @@ p.copyable { padding: 12px 14px; }
   .shot.wide, .shot.wide.right { grid-column: span 2; grid-row: auto; aspect-ratio: 16/9; }
 }
 @media (max-width: 560px) {
+  /* Narrow phones (360 px): the header button wrapped to two lines and the tag dropped "FREE" onto its own line. */
+  .topbar { gap: 12px; padding: 8px 14px; }
+  .brand { font-size: 1.15rem; gap: 8px; } .brand img { width: 30px; height: 30px; }
+  .topbar .btn { white-space: nowrap; padding: 6px 12px; font-size: .85rem; }
+  .tag { font-size: .72rem; letter-spacing: .2px; padding: 5px 11px; }
   .features, .gallery, .press-shots { grid-template-columns: 1fr; }
   .shot.wide, .shot.wide.right { grid-column: auto; }
   .cards { grid-template-columns: repeat(2, 1fr); gap: 16px; }
   .classes img { height: 110px; }
   .classes figcaption { font-size: .95rem; }
   .card img { width: 120px; height: 120px; }
+}
+@media (max-width: 374px) {
+  .tag { font-size: .62rem; letter-spacing: 0; padding: 4px 9px; }
 }
 
 /* ---------- terms and privacy pages ---------- */
