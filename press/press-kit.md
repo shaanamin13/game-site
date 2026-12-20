@@ -20,7 +20,7 @@ Thornvale is a mobile MMO built for thumbs and short sessions. Quest with a terr
 ## Long description
 Thornvale is a mobile MMO that brings the steady reward loop of classic online role-playing games to a phone: always another level, another item, another quest within a few minutes.
 
-You arrive in Hearthmoor as a recruit for the Watch, alongside Tobin, who is cheerful, brave and not very good at it. From the town, the zone of Thornvale opens out across Wolfrun Fields, Bramble Hollow and Barrow Hill, split by the Millbrook river. There are 13 quests and 6 repeatable bounties, landmarks to discover, lore stones and hidden chests, rare named beasts, and a world event, The Dead Rise, that calls everyone to Barrow Hill every 20 minutes.
+You arrive in Hearthmoor as a recruit for the Watch, alongside Tobin, who is cheerful, brave and not very good at it. From the town, the zone of Thornvale opens out across Wolfrun Fields, Bramble Hollow and Barrow Hill, split by the Millbrook river. There are 13 quests and 6 repeatable bounties, landmarks to discover, lore stones and hidden chests, rare named beasts, a world event, The Dead Rise, that calls everyone to Barrow Hill every 20 minutes, and quieter hours too: fishing the Millbrook and cooking what you catch.
 
 Combat is made for one thumb: hold Strike to build Grit, and spend it on abilities that glow when it's their moment. Tap to move or let auto-travel walk you there. Pick the Warrior, the Emberwright or the Hearthkeeper, party up in two taps with shared XP, and trade with the players around you.
 
@@ -31,7 +31,9 @@ At the end of the road waits the Hollow Barrow, a dungeon for one to three playe
 - Tap-to-move and auto-travel; optional floating thumbstick
 - Three classes: Warrior (tank), Emberwright (damage), Hearthkeeper (healer), each with its own gear
 - Levels 1–10 across one hand-built zone with a town, a river and a dozen landmarks
-- 13 quests plus 6 repeatable bounties
+- 13 quests plus 6 repeatable bounties on the town board
+- Fishing and cooking, each levelling on its own; food gives Well Fed
+- Emotes and jumping
 - World event: The Dead Rise, every 20 minutes on Barrow Hill
 - An elite and three rare named beasts
 - The Hollow Barrow dungeon (1–3 players) and the Barrow King boss
