@@ -1,37 +1,39 @@
 /**
- * Playtest invites: tick "Invite" on a sign-up row in the form's response Sheet, and the person is added to the
- * Firebase App Distribution tester group and sent the latest build (Firebase emails them the invite).
+ * Playtest invites: tick "Invite" on a sign-up row in the form's response Sheet, and the person gets an email with
+ * the two links they need for the Google Play closed test: the tester Google Group, then the Play opt-in page.
+ *
+ * Google Play only lets in Google accounts that are members of the tester group, and a script can't add people to
+ * a consumer Google Group, so the email asks them to join it themselves (one click, with their phone's account).
  *
  * Lives in the Sheet: Extensions → Apps Script. Setup steps: README.md next to this file.
- * Fill in CONFIG below in your pasted copy. This repo is public, so the copy here keeps placeholders.
+ * The email is sent from the Google account that owns the Sheet, so keep the Sheet on the studio account.
  */
 var CONFIG = {
-  PROJECT_ID: "YOUR_FIREBASE_PROJECT_ID",        // Project settings → General → Project ID
-  PROJECT_NUMBER: "YOUR_FIREBASE_PROJECT_NUMBER", // the same page, "Project number"
-  APP_ID: "YOUR_ANDROID_APP_ID",                  // the same page, Your apps → Android → App ID (1:...:android:...)
-  GROUP: "playtest",                              // App Distribution group alias
-  AUTO_INVITE: false,  // true = invite every new sign-up as it arrives, no ticking
-  SKIP_IPHONE: true,   // never invite someone whose phone answer mentions iPhone/iOS (the build is Android only)
+  GAME: "Thornvale",
+  STUDIO: "Tinderfox Games",
+  GROUP_URL: "https://groups.google.com/g/thornvale-playtest",
+  OPT_IN_URL: "https://play.google.com/apps/testing/com.tinderfoxgames.thornvale",
+  REPLY_TO: "tinderfoxgames@gmail.com",
+  AUTO_INVITE: false,  // true = email every new sign-up as it arrives, no ticking
+  SKIP_IPHONE: true,   // never email someone whose phone answer mentions iPhone/iOS (the test is Android only)
   MAX_INVITES: 0       // AUTO_INVITE stops after this many invited rows; 0 = no cap
 };
 
 var INVITE_HEADER = "Invite";
 var STATUS_HEADER = "Invite status";
-var API = "https://firebaseappdistribution.googleapis.com/v1/";
 
 // ---------------------------------------------------------------- menu and setup
 
 function onOpen() {
   SpreadsheetApp.getUi().createMenu("Playtest")
     .addItem("Set up (run once)", "setup")
-    .addItem("Test the Firebase connection", "testConnection")
+    .addItem("Send the invite to myself (test)", "testEmail")
     .addItem("Invite all ticked rows now", "inviteTicked")
     .addToUi();
 }
 
 /** Adds the Invite and status columns, checkboxes, and the edit + form triggers. Safe to run again. */
 function setup() {
-  checkConfig_();
   var sheet = responseSheet_();
   var cols = columns_(sheet, true);
   var rows = Math.max(sheet.getMaxRows() - 1, 1);
@@ -44,20 +46,14 @@ function setup() {
   });
   ScriptApp.newTrigger("handleEdit").forSpreadsheet(id).onEdit().create();
   ScriptApp.newTrigger("handleSubmit").forSpreadsheet(id).onFormSubmit().create();
-  SpreadsheetApp.getActive().toast("Ready. Tick Invite on a row to send that person the build.", "Playtest", 8);
+  SpreadsheetApp.getActive().toast("Ready. Tick Invite on a row to email that person the test links.", "Playtest", 8);
 }
 
-/** Read-only: finds the latest release and the group, so setup problems show before anyone is invited. */
-function testConnection() {
-  checkConfig_();
-  try {
-    var release = latestRelease_();
-    var group = call_("get", "projects/" + CONFIG.PROJECT_NUMBER + "/groups/" + CONFIG.GROUP);
-    SpreadsheetApp.getUi().alert("Connected.\n\nLatest build: " + (release ? release.displayVersion : "none yet") +
-      "\nGroup: " + group.displayName + " (" + (group.testerCount || 0) + " testers)");
-  } catch (e) {
-    SpreadsheetApp.getUi().alert("Couldn't reach Firebase:\n\n" + e.message);
-  }
+/** Sends the invite email to the account running the script, so you can read it before anyone else gets it. */
+function testEmail() {
+  var me = Session.getEffectiveUser().getEmail();
+  sendInvite_(me, "");
+  SpreadsheetApp.getUi().alert("Sent a test invite to " + me + ".\n\nEmails left today: " + MailApp.getRemainingDailyQuota());
 }
 
 // ---------------------------------------------------------------- triggers
@@ -92,7 +88,7 @@ function handleSubmit(e) {
   inviteRow_(sheet, row, cols);
 }
 
-/** Menu: invites every ticked row that hasn't been invited yet (e.g. after fixing a setup error). */
+/** Menu: invites every ticked row that hasn't been invited yet (e.g. after the daily email limit). */
 function inviteTicked() {
   var sheet = responseSheet_();
   var cols = columns_(sheet, false);
@@ -116,21 +112,15 @@ function inviteRow_(sheet, row, cols) {
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { statusCell.setValue("Not sent: no valid email in this row"); return; }
     if (CONFIG.SKIP_IPHONE && cols.phone) {
       var phone = String(sheet.getRange(row, cols.phone).getValue() || "");
-      if (/iphone|\bios\b|ipad/i.test(phone)) { statusCell.setValue("Not sent: iPhone (the build is Android only)"); return; }
+      if (/iphone|\bios\b|ipad/i.test(phone)) { statusCell.setValue("Not sent: iPhone (the test is Android only)"); return; }
     }
+    var nick = cols.nick ? String(sheet.getRange(row, cols.nick).getValue() || "").trim() : "";
 
     statusCell.setValue("Sending…");
     SpreadsheetApp.flush();
     try {
-      var project = "projects/" + CONFIG.PROJECT_NUMBER;
-      call_("post", project + "/testers:batchAdd", { emails: [email] });
-      call_("post", project + "/groups/" + CONFIG.GROUP + ":batchJoin", { emails: [email] });
-      var release = latestRelease_();
-      if (!release) { statusCell.setValue("Added to " + CONFIG.GROUP + "; no build uploaded yet, so no email"); return; }
-      // Distributing the newest build to them is what sends Firebase's invite email.
-      call_("post", release.name + ":distribute", { testerEmails: [email] });
-      statusCell.setValue("Invited " + Utilities.formatDate(new Date(), Session.getScriptTimeZone(), "MM-dd HH:mm") +
-        " · build " + release.displayVersion);
+      sendInvite_(email, nick);
+      statusCell.setValue("Invited " + Utilities.formatDate(new Date(), Session.getScriptTimeZone(), "MM-dd HH:mm"));
     } catch (e) {
       statusCell.setValue("Error: " + e.message);
     }
@@ -139,31 +129,47 @@ function inviteRow_(sheet, row, cols) {
   }
 }
 
-function latestRelease_() {
-  var r = call_("get", "projects/" + CONFIG.PROJECT_NUMBER + "/apps/" + CONFIG.APP_ID + "/releases?pageSize=1&orderBy=" +
-    encodeURIComponent("createTime desc"));
-  return r.releases && r.releases.length ? r.releases[0] : null;
+/** The invite email: join the group with the phone's Google account, then opt in and install from Play. */
+function sendInvite_(email, nick) {
+  if (MailApp.getRemainingDailyQuota() < 1) throw new Error("daily email limit reached; tick again tomorrow");
+  var hi = nick ? "Hi " + nick + "," : "Hi,";
+  var subject = "You're in: the " + CONFIG.GAME + " playtest on Google Play";
+  var text = [
+    hi, "",
+    "Thanks for signing up to playtest " + CONFIG.GAME + ". Two steps to get it on your phone:", "",
+    "1. Join the tester group with the Google account you use on your phone:",
+    "   " + CONFIG.GROUP_URL,
+    "   (Click \"Join group\". It's only a tester list: you won't get group emails.)", "",
+    "2. On your phone, open this link, tap \"Become a tester\", then install from Google Play:",
+    "   " + CONFIG.OPT_IN_URL, "",
+    "If Play says the app isn't available, check that you're signed in to Play with the same Google account you used",
+    "for the group, and give it a few minutes after joining.", "",
+    "Updates arrive through the Play Store like any other app. Send feedback from the in-game Menu, or just reply",
+    "to this email.", "",
+    "Thanks for helping,",
+    CONFIG.STUDIO
+  ].join("\n");
+  var html = [
+    "<p>" + esc_(hi) + "</p>",
+    "<p>Thanks for signing up to playtest " + esc_(CONFIG.GAME) + ". Two steps to get it on your phone:</p>",
+    "<ol>",
+    "<li><b>Join the tester group</b> with the Google account you use on your phone: ",
+    "<a href=\"" + CONFIG.GROUP_URL + "\">" + CONFIG.GROUP_URL + "</a><br>",
+    "Click <i>Join group</i>. It's only a tester list: you won't get group emails.</li>",
+    "<li><b>On your phone</b>, open <a href=\"" + CONFIG.OPT_IN_URL + "\">" + CONFIG.OPT_IN_URL + "</a>, ",
+    "tap <i>Become a tester</i>, then install from Google Play.</li>",
+    "</ol>",
+    "<p>If Play says the app isn't available, check that you're signed in to Play with the same Google account you used ",
+    "for the group, and give it a few minutes after joining.</p>",
+    "<p>Updates arrive through the Play Store like any other app. Send feedback from the in-game Menu, or just reply to ",
+    "this email.</p>",
+    "<p>Thanks for helping,<br>" + esc_(CONFIG.STUDIO) + "</p>"
+  ].join("");
+  MailApp.sendEmail({ to: email, subject: subject, body: text, htmlBody: html, name: CONFIG.STUDIO, replyTo: CONFIG.REPLY_TO });
 }
 
-/** One App Distribution API call as the Sheet's owner. x-goog-user-project bills it to the Firebase project. */
-function call_(method, path, body) {
-  var options = {
-    method: method,
-    headers: { Authorization: "Bearer " + ScriptApp.getOAuthToken(), "x-goog-user-project": CONFIG.PROJECT_ID },
-    muteHttpExceptions: true
-  };
-  if (body) { options.contentType = "application/json"; options.payload = JSON.stringify(body); }
-  var res = UrlFetchApp.fetch(API + path, options);
-  var code = res.getResponseCode(), text = res.getContentText();
-  var json = {};
-  try { json = text ? JSON.parse(text) : {}; } catch (e) {}
-  if (code >= 200 && code < 300) return json;
-  var msg = (json.error && json.error.message) || text.substring(0, 200);
-  if (code === 403 && /serviceusage/i.test(msg))
-    msg = "this Google account needs the Service Usage Consumer role on the Firebase project (README step 3). " + msg;
-  if (code === 403 && /has not been used|is disabled/i.test(msg))
-    msg = "turn on the Firebase App Distribution API in the project (README step 3). " + msg;
-  throw new Error(code + ": " + msg.substring(0, 300));
+function esc_(s) {
+  return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 }
 
 // ---------------------------------------------------------------- sheet helpers
@@ -185,6 +191,7 @@ function columns_(sheet, add) {
   var cols = {
     email: find(function (h) { return /e-?mail/i.test(h); }),
     phone: find(function (h) { return /phone/i.test(h); }),
+    nick: find(function (h) { return /nick ?name|what should we call you/i.test(h); }),
     invite: find(function (h) { return h === INVITE_HEADER; }),
     status: find(function (h) { return h === STATUS_HEADER; })
   };
@@ -201,10 +208,4 @@ function invitedCount_(sheet, cols) {
   if (last < 2) return 0;
   return sheet.getRange(2, cols.status, last - 1, 1).getValues()
     .filter(function (v) { return /^Invited/.test(String(v[0])); }).length;
-}
-
-function checkConfig_() {
-  for (var k in CONFIG) {
-    if (/^YOUR_/.test(String(CONFIG[k]))) throw new Error("Fill in CONFIG." + k + " at the top of Code.gs first.");
-  }
 }

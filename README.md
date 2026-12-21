@@ -14,15 +14,15 @@ media/stickers/     creature and hero cut-outs (transparent PNG)
 media/icons/        item and ability icons from Resources/Icons
 press/              press kit: screenshots (full PNG), logo, app icon, press-kit.md
 make-press-zip.sh   rebuilds press/press-kit.zip; --upload replaces it on the press-kit release
-tools/playtest-invites/  Apps Script for the sign-up Sheet: tick Invite → Firebase test invite (README inside)
+tools/playtest-invites/  Apps Script for the sign-up Sheet: tick Invite → email with the Play test links (README inside)
 ```
 
 Look at it locally: `python3 -m http.server 8080`, then open http://127.0.0.1:8080.
 
 ## Before it goes live
 - **Sign-up link:** `signupUrl` in `js/config.js` points at the Google Form "Thornvale playtest sign-up" (in the
-  owner's Drive; responses under its Responses tab). It collects the Play Store email, since Play internal testing
-  adds testers by email. Set it back to a `#` value and the buttons show "sign-ups open soon" instead.
+  owner's Drive; responses under its Responses tab). It collects the email of the Google account on the tester's phone:
+  the Play closed test admits whoever joins the tester Google Group with that account. Set it back to a `#` value and the buttons show "sign-ups open soon" instead.
   Its header image is `media/form-banner.png`, rendered from `tools/form-banner.html`:
   `"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new --hide-scrollbars --window-size=1600,400 --allow-file-access-from-files --screenshot=$PWD/media/form-banner.png "file://$PWD/tools/form-banner.html"`.
   Swap it in the form's theme panel (Header), then set the colour back to #e8622c: Forms picks one from the image.
