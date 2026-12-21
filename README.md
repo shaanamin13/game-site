@@ -73,3 +73,18 @@ Captured in Unity batch mode on a scratch clone of `client/` (never the open pro
 (landmark and river shots), `HudPreview.CaptureFromArgs -hudPage bag|quests` (UI), and `WebsiteShots.CaptureFromArgs -siteOut /abs/dir` (`tools/WebsiteShots.cs`: copy it into the clone's `Assets/_Project/Editor`, never into the open project), which
 posed the mob and Player prefabs (and Tobin from the scene) in the dressed zone and the Hollow Barrow, and rendered
 cut-outs on a transparent background. Recapture after big art changes.
+
+**Professions and town shots** (fishing, cooking, mining, forge, emotes: `tools/TrailerShots.Crafts.cs`, copied beside
+TrailerShots.cs): the game places fishing spots, ore rocks, stations, bounty boards and Torvin's smithy on entering
+Play, and some of those boots skip batch mode. On the clone only, before rendering:
+
+```
+cd <clone>/client/Assets/_Project/Scripts
+sed -i '' 's/if (Application.isBatchMode || GameObject.Find("NPCs") == null) return;/if (GameObject.Find("NPCs") == null) return;/' Client/FishingSpotView.cs Client/OreRockView.cs
+sed -i '' 's/            if (!Application.isBatchMode) PropModels.Place(go.transform, "Models\/World\/bounty_board"/            PropModels.Place(go.transform, "Models\/World\/bounty_board"/' Gameplay/BountyBoards.cs
+sed -i '' 's/            if (Application.isBatchMode) foreach (var r in rs) r.enabled = false;//' Gameplay/NpcStations.cs
+```
+
+The 16:9 UI shots (Play takes nothing wider than 2:1): set `const int W = 2340` to `1920` in the clone's
+`Editor/HudPreview.cs`, then `HudPreview.CaptureFromArgs -hudPage quests|bag` (bag with
+`-hudChar /abs/media/stickers/warrior_guard.png` so the character panel isn't empty).

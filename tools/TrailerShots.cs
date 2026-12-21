@@ -29,7 +29,7 @@ namespace Thornvale.EditorTools
     /// bars, the target ring and camera shake. Landscape only: the vertical cut has no HUD (the game has none).
     /// Output: dir/&lt;shot&gt;/f0000.jpg ...
     /// </summary>
-    public static class TrailerShots
+    public static partial class TrailerShots
     {
         static string outDir, glyphDir, hudPath;
         static int fps = 30;
@@ -81,11 +81,13 @@ namespace Thornvale.EditorTools
             WebsiteShots.Dress();
             Physics.SyncTransforms();
             gameFov = Camera.main != null ? Camera.main.fieldOfView : 60f;
+            BootWorld();
             AnimateSceneCharacters();
             Water.Setup();
             Glyphs.Load(glyphDir);
             Hud.Load(hudPath);
             Zone();
+            Crafts();
             Barrow(); // last: it darkens the whole scene's lighting
             Debug.Log("[TrailerShots] done");
         }
@@ -278,6 +280,7 @@ namespace Thornvale.EditorTools
             Critters.Clear();
             steps.Clear();
             extraHits.Clear();
+            ClearCrafts();
         }
 
         // Batch mode never re-skins a SkinnedMeshRenderer for camera.Render(): it draws the bind pose (only bone-attached
@@ -1004,11 +1007,13 @@ namespace Thornvale.EditorTools
                 Feel(t);
                 Critters.Update(t);
                 Water.Update(t);
+                foreach (var each in perFrame) each(t);
                 Ring(t);
                 // Fire and spells: advance the particles to this frame.
                 for (; simulated < f; simulated++)
                 {
                     foreach (var ps in FireFx.All) if (ps != null) ps.Simulate(dt, true, false, false);
+                    foreach (var ps in extraPs) if (ps != null) ps.Simulate(dt, true, false, false);
                     fx.Tick(dt);
                 }
                 if (f == 0) fx.Tick(0f);

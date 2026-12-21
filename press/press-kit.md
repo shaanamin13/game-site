@@ -33,6 +33,7 @@ At the end of the road waits the Hollow Barrow, a dungeon for one to three playe
 - Levels 1–10 across one hand-built zone with a town, a river and a dozen landmarks
 - 13 quests plus 6 repeatable bounties on the town board
 - Fishing and cooking, each levelling on its own; food gives Well Fed
+- Professions: Mining, Blacksmithing at Torvin's forge, Skinning, Leatherworking and Tailoring
 - Emotes and jumping
 - World event: The Dead Rise, every 20 minutes on Barrow Hill
 - An elite and three rare named beasts
