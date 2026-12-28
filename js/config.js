@@ -15,8 +15,9 @@ window.SITE = {
   pitch: "A cozy, funny pocket MMO in a valley where nobody can sleep. Not even the dead.",
 
   // Joining the playtest takes two links, no form: the tester group (its settings must say "Anyone on the web can join"),
-  // then the Google Play test page. The same two links are plain HTML in index.html, for visitors without JavaScript.
-  groupUrl: "https://groups.google.com/g/thornvale-playtest",
+  // then the Google Play test page. The group link signs people in first and opens the group's About page: its main page
+  // says "You don't have permission", because only managers can see conversations. The same two links are plain HTML in index.html, for visitors without JavaScript.
+  groupUrl: "https://accounts.google.com/ServiceLogin?passive=true&continue=https%3A%2F%2Fgroups.google.com%2Fg%2Fthornvale-playtest%2Fabout",
   playUrl: "https://play.google.com/apps/testing/com.tinderfoxgames.thornvale",
 
   // Press and general contact: the studio address, never a personal one.
