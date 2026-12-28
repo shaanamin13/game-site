@@ -14,9 +14,10 @@ window.SITE = {
   // One line, used in the hero and the press kit.
   pitch: "A cozy, funny pocket MMO in a valley where nobody can sleep. Not even the dead.",
 
-  // Playtest sign-up. Placeholder for now: put a form link here (Google Form, Tally, ...).
-  // While it starts with "#", the button shows a "sign-ups open soon" note instead of leaving the page.
-  signupUrl: "https://docs.google.com/forms/d/e/1FAIpQLScQdkDLO5Q0R_6rDHXST3a146wUxLbdEhGh5d-EDM2WDzhEzg/viewform",
+  // Joining the playtest takes two links, no form: the tester group (its settings must say "Anyone on the web can join"),
+  // then the Google Play test page. The same two links are plain HTML in index.html, for visitors without JavaScript.
+  groupUrl: "https://groups.google.com/g/thornvale-playtest",
+  playUrl: "https://play.google.com/apps/testing/com.tinderfoxgames.thornvale",
 
   // Press and general contact: the studio address, never a personal one.
   contactEmail: "tinderfoxgames@gmail.com"

@@ -80,7 +80,6 @@ h1, h2, h3 { font-family: var(--round); line-height: 1.1; margin: 0 0 .5em; }
 .pitch { font: 700 1.35rem/1.45 var(--round); max-width: 30ch; margin: 0 0 26px; color: var(--cream);
   text-shadow: 0 2px 6px rgba(0,0,0,.6); }
 .hero-cta { display: flex; gap: 16px; flex-wrap: wrap; }
-.signup-note { margin-top: 14px; color: var(--gold); opacity: 1; font-weight: 700; }
 
 .sticker { position: absolute; filter: drop-shadow(0 6px 0 rgba(0,0,0,.25)) drop-shadow(0 14px 20px rgba(0,0,0,.45)); pointer-events: none; }
 .bubble { position: absolute; background: #fff; color: var(--wood); padding: 10px 18px; border-radius: 22px;
@@ -219,8 +218,6 @@ p.copyable { padding: 12px 14px; }
   transition: transform .3s cubic-bezier(.3,1.6,.5,1); z-index: 80; }
 .toast.show { transform: translate(-50%, 0); }
 
-/* ---------- the shower of coins ---------- */
-.coin { position: fixed; width: 34px; z-index: 90; pointer-events: none; }
 @keyframes float { 0%,100% { translate: 0 0; rotate: -8deg; } 50% { translate: 0 -14px; rotate: 8deg; } }
 
 /* ---------- motion ---------- */
@@ -308,6 +305,23 @@ p.copyable { padding: 12px 14px; }
 .steps b { display: block; font: 800 1.5rem/1.1 var(--round); } .steps span { opacity: .85; }
 .cta .btn + .fine, .cta .fine:last-child { margin: 26px 0 0; }
 
+.steps li { display: flex; flex-direction: column; } .steps li > span { margin-bottom: 18px; } .steps .btn { margin: auto auto 0; }
+.android-only { max-width: 46ch; margin: 0 auto 18px; padding: 10px 16px; border-radius: 12px; background: var(--gold); color: var(--wood); font-weight: 700; }
+
+/* ---------- the "join" panel ---------- */
+.join { width: min(560px, calc(100vw - 28px)); max-height: calc(100dvh - 28px); overflow: auto; box-sizing: border-box; padding: 30px 30px 22px; color: var(--cream);
+  background: linear-gradient(170deg, #35438a, #1f2859); border: 4px solid var(--gold); border-radius: 26px; }
+.join::backdrop { background: rgba(7,10,32,.75); }
+.join h2 { font-size: 2.5rem; color: var(--gold); margin: 0 44px 18px 0; }
+.join ol { list-style: none; counter-reset: s; margin: 0 0 18px; padding: 0; display: grid; gap: 14px; }
+.join li { counter-increment: s; display: grid; grid-template-columns: 44px 1fr; gap: 4px 14px; padding: 16px; border-radius: 18px; background: rgba(12,16,46,.55); }
+.join li::before { content: counter(s); display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--gold); color: var(--wood); font: 800 1.5rem var(--round); }
+.join li.done::before { content: "✓"; background: var(--green); }
+.join li b { display: block; font: 800 1.5rem/1.15 var(--round); } .join li span { display: block; line-height: 1.4; }
+.join li .btn { grid-column: 1 / -1; margin: 12px 0 5px; text-align: center; }
+.join .fine { margin: 0 0 6px; }
+.join-x { position: absolute; right: 16px; top: 16px; width: 44px; height: 44px; border: 0; border-radius: 50%; background: #12183a; color: var(--cream); font: 800 1.7rem/1 var(--round); cursor: pointer; }
+
 /* ---------- small screens ---------- */
 @media (max-width: 1100px) { .cards { grid-template-columns: repeat(4, 1fr); } }
 @media (max-width: 980px) {
@@ -323,6 +337,7 @@ p.copyable { padding: 12px 14px; }
   .s-cta-l, .s-cta-r { display: none; }
 }
 @media (max-width: 560px) {
+  .join { padding: 22px 18px 14px; } .join h2 { font-size: 2.1rem; margin-bottom: 14px; } .join li { padding: 14px; }
   .topbar { gap: 12px; padding: 8px 14px; } .brand { font-size: 1.4rem; gap: 8px; } .brand img { width: 30px; height: 30px; }
   .topbar .btn { white-space: nowrap; padding: 6px 12px; }
   .section { padding: 56px 18px; } .section-parchment { padding: 60px 18px 70px; }

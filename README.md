@@ -9,7 +9,7 @@ index.html          the page
 press.html          the press kit page
 fonts/              Barlow Condensed (the game's lettering) and its licence
 css/site.css        all styling
-js/config.js        name, pitch, sign-up link, contact  ← edit this
+js/config.js        name, pitch, playtest links, contact  ← edit this
 js/site.js          fills the page from config.js, plus the small animations
 media/shots/        web-size screenshots (JPEG)
 media/stickers/     creature and hero cut-outs (transparent PNG)
@@ -22,10 +22,11 @@ tools/playtest-invites/  Apps Script for the sign-up Sheet: tick Invite → emai
 Look at it locally: `python3 -m http.server 8080`, then open http://127.0.0.1:8080.
 
 ## Before it goes live
-- **Sign-up link:** `signupUrl` in `js/config.js` points at the Google Form "Thornvale playtest sign-up" (in the
-  owner's Drive; responses under its Responses tab). It collects the email of the Google account on the tester's phone:
-  the Play closed test admits whoever joins the tester Google Group with that account. Set it back to a `#` value and the buttons show "sign-ups open soon" instead.
-  Its header image is `media/form-banner.png`, rendered from `tools/form-banner.html`:
+- **Joining the playtest (two taps, no form, since 2026-12-27):** the Join buttons open a panel with two links, `groupUrl` and
+  `playUrl` in `js/config.js`: join the tester Google Group, then opt in on Google Play. The group's "Who can join" must
+  be **Anyone on the web can join**, or visitors get stuck at step one. Members stay hidden from each other.
+  The older Google Form "Thornvale playtest sign-up" (owner's Drive) is no longer linked; its invites script is in `tools/playtest-invites/`.
+  The form's header image is `media/form-banner.png`, rendered from `tools/form-banner.html`:
   `"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new --hide-scrollbars --window-size=1600,400 --allow-file-access-from-files --screenshot=$PWD/media/form-banner.png "file://$PWD/tools/form-banner.html"`.
   Swap it in the form's theme panel (Header), then set the colour back to #e8622c: Forms picks one from the image.
 - **Link preview** (Discord, Messages): the `og:`/`twitter:` tags in `index.html` (absolute URLs only) and

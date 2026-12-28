@@ -15,18 +15,41 @@
   });
   document.querySelectorAll("[data-year]").forEach(function (el) { el.textContent = new Date().getFullYear(); });
 
-  // Sign-up buttons: a real link once config has one, a friendly note until then.
-  var url = S.signupUrl || "#signup-soon";
+  // Joining the playtest: every "Join" button opens a two-step panel. Without JavaScript they lead to the same steps on the front page.
+  var group = S.groupUrl, play = S.playUrl;
+  document.querySelectorAll("[data-group]").forEach(function (a) { a.href = group; });
+  document.querySelectorAll("[data-play]").forEach(function (a) { a.href = play; });
+  var iPhone = !/Android/.test(navigator.userAgent) && (/iPhone|iPad|iPod/.test(navigator.userAgent) || (/Mac/.test(navigator.platform) && navigator.maxTouchPoints > 1));
+  if (iPhone) document.querySelectorAll(".android-only").forEach(function (n) { n.hidden = false; });
+  var panel;
+  function openPanel() {
+    if (!panel) {
+      panel = document.createElement("dialog");
+      panel.className = "join"; panel.setAttribute("aria-labelledby", "join-title");
+      panel.innerHTML =
+        '<button class="join-x" type="button" aria-label="Close">×</button>' +
+        '<h2 id="join-title">Two steps and you’re in</h2>' +
+        (iPhone ? '<p class="android-only">The playtest is Android only for now. You’ll need an Android phone to play.</p>' : '') +
+        '<ol><li><div><b>Join the tester group</b><span>Tap “Join group”, with the Google account you use on your Android phone.</span></div>' +
+        '<a class="btn btn-gold" target="_blank" rel="noopener" data-step>Join the group</a></li>' +
+        '<li><div><b>Get the game</b><span>Tap “Become a tester”, then install it from Google Play.</span></div>' +
+        '<a class="btn btn-gold" target="_blank" rel="noopener" data-step>Open Google Play</a></li></ol>' +
+        '<p class="fine">Google Play says it isn’t available? Check it’s the same Google account, then try again in a few minutes.</p>' +
+        '<p class="fine">Free. Ages 16 and up.</p>';
+      var links = panel.querySelectorAll("[data-step]");
+      links[0].href = group; links[1].href = play;
+      links.forEach(function (a) { a.addEventListener("click", function () { a.closest("li").classList.add("done"); }); });
+      panel.querySelector(".join-x").addEventListener("click", function () { panel.close(); });
+      panel.addEventListener("click", function (e) { if (e.target === panel) panel.close(); });
+      document.body.appendChild(panel);
+    }
+    panel.showModal();
+  }
   document.querySelectorAll("[data-signup]").forEach(function (a) {
-    a.href = url;
-    if (url.charAt(0) === "#") {
-      a.addEventListener("click", function (e) {
-        e.preventDefault();
-        burst(a);
-        toast("Sign-ups open soon. Check back in a few days!");
-        document.querySelectorAll(".signup-note").forEach(function (n) { n.hidden = false; });
-      });
-    } else { a.target = "_blank"; a.rel = "noopener"; }
+    a.addEventListener("click", function (e) {
+      if (!window.HTMLDialogElement || e.metaKey || e.ctrlKey) return;
+      e.preventDefault(); openPanel();
+    });
   });
 
   // Silent gameplay loops: they load and play only while on screen. With reduced motion they wait for a tap instead.
@@ -65,26 +88,6 @@
         function () { toast("Select the text and copy it by hand."); });
     });
   });
-
-  // A little shower of the game's coins from whatever was clicked.
-  var still = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
-  function burst(el) {
-    if (still || !el.animate) return;
-    var r = el.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
-    for (var i = 0; i < 14; i++) {
-      var c = document.createElement("img");
-      c.src = i % 5 === 4 ? "media/icons/embercap.png" : "media/icons/gold.png";
-      c.className = "coin"; c.alt = "";
-      c.style.left = (x - 17) + "px"; c.style.top = (y - 17) + "px";
-      document.body.appendChild(c);
-      var dx = (Math.random() - .5) * 360, up = 120 + Math.random() * 160, spin = (Math.random() - .5) * 720;
-      c.animate([
-        { transform: "translate(0,0) rotate(0) scale(.6)", opacity: 1 },
-        { transform: "translate(" + dx * .6 + "px," + -up + "px) rotate(" + spin / 2 + "deg) scale(1.1)", opacity: 1, offset: .45 },
-        { transform: "translate(" + dx + "px," + (220 - up / 3) + "px) rotate(" + spin + "deg) scale(.9)", opacity: 0 }
-      ], { duration: 1100 + Math.random() * 400, easing: "cubic-bezier(.2,.7,.4,1)" }).onfinish = (function (n) { return function () { n.remove(); }; })(c);
-    }
-  }
 
   var t = document.querySelector(".toast"), tt;
   function toast(msg) {
