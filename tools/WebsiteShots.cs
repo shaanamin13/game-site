@@ -30,22 +30,36 @@ namespace Thornvale.EditorTools
             string only = Arg(args, "-siteOnly", "all");
             Dress();
             if (only == "all" || only == "cut") Cutouts();
-            if (only == "all" || only == "scenes") Scenes();
+            if (only == "all" || only == "scenes" || only == "throne") Scenes();
             Debug.Log("[WebsiteShots] done");
         }
 
         static string Arg(string[] a, string n, string f) { int i = System.Array.IndexOf(a, n); return i >= 0 && i + 1 < a.Length ? a[i + 1] : f; }
 
-        internal static void Dress()
+        static object Look(string name, params object[] a) => typeof(LookPreview).GetMethod(name, System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Static).Invoke(null, a);
+        static T Of<T>(string name) => (T)typeof(LookPreview).GetField(name, System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Static).GetValue(null);
+
+        internal static void Dress(bool rising = false)
         {
-            EditorSceneManager.OpenScene("Assets/_Project/Scenes/Thornvale_Test.unity", OpenSceneMode.Single);
-            Carcasses.ReplaceBonePiles();
-            FireFx.ReplaceEmberSpheres();
-            SceneryProps.Apply();
-            AreaTints.Reshape();
-            GroundTextures.Apply();
-            NatureTextures.Apply();
-            foreach (var ps in FireFx.All) ps.Simulate(2.5f, false, true, false);
+            typeof(LookPreview).GetField("rising", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Static).SetValue(null, rising);
+            Look("Open", false, false, 1920, 1080);
+            foreach (var ps in FireFx.All) if (ps != null) ps.Simulate(2.5f, false, true, false);
+            foreach (var npc in Object.FindObjectsByType<Npc>(FindObjectsInactive.Include))
+                if (npc.name.StartsWith("NPC_")) FolkLook.Dress(npc.GetComponentInChildren<Animator>(true), npc.name.Substring(4));
+            // Pickups and ore are plain shapes in the scene until the game swaps their models in.
+            foreach (var mf in Object.FindObjectsByType<MeshFilter>(FindObjectsInactive.Exclude))
+                if (mf.sharedMesh != null && (mf.sharedMesh.name == "Cube" || mf.sharedMesh.name == "Sphere" || mf.sharedMesh.name == "Capsule") && mf.TryGetComponent<MeshRenderer>(out var mr) && mr.bounds.size.magnitude < 2.2f) mr.forceRenderingOff = true;
+        }
+
+        static GameObject Tobin(string pose, float frac)
+        {
+            var src = Object.FindObjectsByType<StoryCompanion>(FindObjectsInactive.Include).First();
+            var g = Object.Instantiate(src.gameObject);
+            foreach (var t in g.GetComponentsInChildren<Transform>(true)) t.gameObject.SetActive(true);
+            Object.DestroyImmediate(g.GetComponent<StoryCompanion>());
+            FolkLook.Dress(g.GetComponentInChildren<Animator>(true), "tobin");
+            Pose(g, pose, frac);
+            return g;
         }
 
         // ---------- poses ----------
@@ -159,27 +173,27 @@ namespace Thornvale.EditorTools
             Cut("hearthkeeper", () => Hero("hearthkeeper", "barrow_kings_sceptre", Vector3.zero, 0f, "spell|cast|idle", 0.5f));
             Cut("warrior_female", () => Hero("warrior", Guard, Vector3.zero, 0f, "idle", 0.1f, "female"));
 
-            // Tobin: the scene's companion, copied.
-            var tob = Object.FindObjectsByType<StoryCompanion>(FindObjectsInactive.Include, FindObjectsSortMode.None).FirstOrDefault();
-            if (tob != null)
-            {
-                Cut("tobin", () => { var g = Object.Instantiate(tob.gameObject); g.SetActive(true); foreach (var t in g.GetComponentsInChildren<Transform>(true)) t.gameObject.SetActive(true); Pose(g, "idle", 0.1f); return g; });
-                Cut("tobin_attack", () => { var g = Object.Instantiate(tob.gameObject); g.SetActive(true); foreach (var t in g.GetComponentsInChildren<Transform>(true)) t.gameObject.SetActive(true); Pose(g, "attack|chop|slice", 0.4f); return g; });
-            }
-            else Debug.LogError("[WebsiteShots] no StoryCompanion in scene");
+            Cut("tobin", () => Tobin("idle", 0.1f));
+            Cut("tobin_attack", () => Tobin("attack|chop|slice", 0.4f));
+            Cut("snug", () => Mob("SnugTheRested", Vector3.zero, 0f, "idle", 0.1f));
         }
 
         // ---------- populated scenes ----------
         static void Scenes()
         {
+            if (!System.Environment.GetCommandLineArgs().Contains("throne")) OpenWorld();
+            Throne();
+        }
+
+        static void OpenWorld()
+        {
             // Wolfrun Fields: a warrior and Tobin against wolves.
-            var c = new Vector3(52f, 0f, 20f);
+            var c = new Vector3(38f, 0f, 34f);
             Hero("warrior", "", c, 30f, "attack|chop", 0.4f);
             Mob("Thornwolf", c + new Vector3(1.6f, 0f, 2.2f), 210f, "attack", 0.35f);
             Mob("Thornwolf", c + new Vector3(-1.8f, 0f, 2.6f), 160f, "idle|run", 0.3f);
             Mob("ThornwolfAlpha", c + new Vector3(0.4f, 0f, 4.4f), 185f, "idle", 0.2f);
-            var tob = Object.FindObjectsByType<StoryCompanion>(FindObjectsInactive.Include, FindObjectsSortMode.None).FirstOrDefault();
-            if (tob != null) { var g = Object.Instantiate(tob.gameObject); g.SetActive(true); g.transform.SetPositionAndRotation(c + new Vector3(-1.4f, 0f, -0.6f), Quaternion.Euler(0f, 20f, 0f)); Pose(g, "attack|chop", 0.4f); }
+            Tobin("attack|chop", 0.4f).transform.SetPositionAndRotation(c + new Vector3(-1.4f, 0f, -0.6f), Quaternion.Euler(0f, 20f, 0f));
             Shot("wolfrun", c + new Vector3(0f, 0.9f, 1.8f), c + new Vector3(-5.5f, 4.2f, -6.5f), 45f);
             Shot("wolfrun_game", c + new Vector3(0f, 0.5f, 1.5f), c + new Vector3(0f, 11.5f, -7f), 50f);
 
@@ -216,6 +230,29 @@ namespace Thornvale.EditorTools
             Hero("warrior", Epic, s.position + s.forward * 3.2f + s.right * 1.2f, s.eulerAngles.y + 160f);
             Shot("hearthmoor", s.position + Vector3.up * 1.8f + s.forward * 1.5f, s.position + s.forward * 8.5f + Vector3.up * 3.2f - s.right * 3f, 45f);
 
+            void Spot(string n, float x, float z, float yaw, float dist, float h, float fov, System.Action<Vector3> cast = null)
+            {
+                var at = new Vector3(x, 0f, z);
+                cast?.Invoke(at);
+                Shot(n, at + Vector3.up * 1.2f, at + Quaternion.Euler(0f, yaw, 0f) * new Vector3(0f, 0f, -dist) + Vector3.up * h, fov);
+            }
+            Spot("farm", 60f, -14f, 0f, 14f, 8f, 42f, at => Hero("hearthkeeper", "", at, 200f, "idle", 0.1f, "female"));
+            Spot("orchard", -70f, -2.5f, 0f, 13f, 7.5f, 42f, at => Hero("emberwright", "", at + new Vector3(0.5f, 0f, -2f), 20f));
+            Spot("chapel", -38f, 158.5f, 0f, 14f, 8f, 42f, at => Hero("warrior", Guard, at + new Vector3(0f, 0f, -3f), 10f));
+            Spot("town", 4f, 6f, 0f, 15f, 9f, 42f, at => { Hero("warrior", Epic, at, 190f); Hero("hearthkeeper", "", at + new Vector3(2f, 0f, 0.6f), 230f, "idle", 0.4f, "female"); });
+            Spot("river", 19f, 43f, 0f, 15f, 8f, 42f, at => Hero("warrior", Guard, at, 30f));
+            Spot("smithy", 14f, -7f, 0f, 12f, 6.5f, 42f, at => Hero("warrior", Guard, at, 40f));
+            Spot("wilds", 30f, 72f, 0f, 15f, 8f, 42f, at => Hero("emberwright", "frostpeak_staff", at, 30f));
+            Look("Close");
+            Dress(true);
+            Spot("rising", 8f, 0.5f, 0f, 14f, 8f, 42f, at => { Hero("warrior", Epic, at + new Vector3(-1.5f, 0f, -2f), 20f); Hero("hearthkeeper", "", at + new Vector3(0.6f, 0f, -2.4f), -10f, "idle", 0.4f, "female"); });
+            Look("Close");
+            Dress();
+
+        }
+
+        static void Throne()
+        {
             // Hollow Barrow, the throne room.
             var def = GameData.HollowBarrow;
             var origin = new Vector3(1000f, 0f, 0f);
@@ -223,32 +260,40 @@ namespace Thornvale.EditorTools
             DungeonDressing.Dress(root, def);
             foreach (var b in root.GetComponentsInChildren<Light>())
                 if (b.type == LightType.Point) FireFx.Attach(b.transform.parent, b.transform.parent.TransformPoint(new Vector3(0f, 1.0f, 0f)), 0.8f, FireFx.Spectral);
-            foreach (var ps in FireFx.All) ps.Simulate(2.5f, false, true, false);
+            foreach (var ps in FireFx.All) if (ps != null) ps.Simulate(2.5f, false, true, false);
             RenderSettings.ambientMode = UnityEngine.Rendering.AmbientMode.Flat;
-            RenderSettings.ambientLight = Thornvale.Client.UI.Ui.Hex(def.ambientColor);
-            foreach (var l in Object.FindObjectsByType<Light>(FindObjectsSortMode.None))
-                if (l.type == LightType.Directional) l.intensity *= 0.2f;
+            RenderSettings.ambientLight = Thornvale.Client.UI.Ui.Hex(def.ambientColor) * 1.7f;
+            foreach (var l in Object.FindObjectsByType<Light>(FindObjectsInactive.Exclude))
+                if (l.type == LightType.Directional) l.intensity *= 0.4f;
             if (Camera.main != null) { Camera.main.clearFlags = CameraClearFlags.SolidColor; Camera.main.backgroundColor = new Color32(0x0E, 0x14, 0x18, 0xFF); }
+            indoors = true;
+            Of<WorldLook>("look").PutBack();
+            Of<Camera>("cam").clearFlags = CameraClearFlags.SolidColor; Of<Camera>("cam").backgroundColor = new Color32(0x0E, 0x14, 0x18, 0xFF);
             var k = origin + new Vector3(0f, 0f, 90f);
             Mob("BarrowKing", k, 180f, "attack", 0.4f);
             Mob("BarrowFallen", k + new Vector3(-3f, 0f, -1.5f), 150f, "attack", 0.3f);
             Hero("warrior", Epic, k + new Vector3(0f, 0f, -3.8f), 0f, "attack|chop", 0.4f);
             Hero("emberwright", "barrow_kings_staff", k + new Vector3(-2.6f, 0f, -6f), 20f, "spell|cast", 0.5f);
             Hero("hearthkeeper", "barrow_kings_sceptre", k + new Vector3(2.6f, 0f, -6.2f), -20f, "spell|cast", 0.5f, "female");
-            Shot("throne", k + new Vector3(0f, 1.6f, -2f), k + new Vector3(4f, 5.5f, -12f), 50f);
+            Shot("throne", k + new Vector3(-0.3f, 1.7f, -1.5f), k + new Vector3(3.6f, 3.6f, -10f), 44f);
             Shot("throne_wide", k + new Vector3(0f, 1f, -3f), k + new Vector3(0f, 13f, -15f), 50f);
         }
 
+        static bool indoors;
+
         static void Shot(string name, Vector3 look, Vector3 from, float fov)
         {
-            var cam = new GameObject("SiteCam").AddComponent<Camera>();
+            foreach (var smr in Object.FindObjectsByType<SkinnedMeshRenderer>(FindObjectsInactive.Exclude)) smr.forceMatrixRecalculationPerRender = true;
+            var cam = Of<Camera>("cam");
+            Of<Transform>("focus").position = new Vector3(look.x, 0f, look.z);
             cam.transform.position = from;
             cam.transform.LookAt(look);
             cam.fieldOfView = fov;
-            var main = Camera.main;
-            if (main != null) { cam.clearFlags = main.clearFlags; cam.backgroundColor = main.backgroundColor; }
-            Render(cam, 1920, 1080, Path.Combine(outDir, "scene_" + name + ".png"), false);
-            Object.DestroyImmediate(cam.gameObject);
+            cam.nearClipPlane = 0.2f;
+            if (!indoors) for (int i = 0; i < 40; i++) Look("Step", 1f / 20f, new Transform[0]);
+            Look("Render");
+            Look("Save", Path.Combine(outDir, "scene_" + name + ".png"));
+            Debug.Log("[WebsiteShots] wrote scene " + name);
         }
 
         static Texture2D Crop(Texture2D t)

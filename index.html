@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Thornvale: a mobile MMO. Join the playtest</title>
-<meta name="description" content="A pocket-sized MMO of wolves, loot and the restless dead, built for thumbs and short sessions. Join the Android playtest.">
+<meta name="description" content="A cozy, funny pocket MMO in a valley where nobody can sleep. Not even the dead. Join the Android playtest.">
 <link rel="canonical" href="https://shaanamin13.github.io/game-site/">
 <!-- Link previews (Discord, Messages, Slack, X). Image: media/share-card.jpg, rendered from tools/share-card.html.
      Every URL here must be absolute, or the apps show no image. If the site moves, change them all. -->
@@ -12,19 +12,20 @@
 <meta property="og:site_name" content="Thornvale">
 <meta property="og:url" content="https://shaanamin13.github.io/game-site/">
 <meta property="og:title" content="Thornvale: join the playtest">
-<meta property="og:description" content="A pocket-sized MMO of wolves, loot and the restless dead, built for thumbs and short sessions. Android playtest sign-ups are open.">
+<meta property="og:description" content="A cozy, funny pocket MMO in a valley where nobody can sleep. Not even the dead. Android playtest sign-ups are open.">
 <meta property="og:image" content="https://shaanamin13.github.io/game-site/media/share-card.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Thornvale logo over a fight with the restless dead, a knight, a wolf and Tobin, with a Join the Android playtest button">
+<meta property="og:image:alt" content="Thornvale logo beside a knight, a wolf and Tobin, with a Join the Android playtest button">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Thornvale: join the playtest">
-<meta name="twitter:description" content="A pocket-sized MMO of wolves, loot and the restless dead, built for thumbs and short sessions. Android playtest sign-ups are open.">
+<meta name="twitter:description" content="A cozy, funny pocket MMO in a valley where nobody can sleep. Not even the dead. Android playtest sign-ups are open.">
 <meta name="twitter:image" content="https://shaanamin13.github.io/game-site/media/share-card.jpg">
-<meta name="theme-color" content="#2a1a10">
+<meta name="theme-color" content="#12183a">
 <link rel="icon" href="media/favicon.png">
 <link rel="apple-touch-icon" href="media/icon_192.png">
+<link rel="preload" href="fonts/BarlowCondensed-ExtraBold.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="stylesheet" href="css/site.css">
 <script src="js/config.js"></script>
 </head>
@@ -33,135 +34,153 @@
 <header class="topbar">
   <a class="brand" href="#top"><img src="media/icon_192.png" alt="" width="36" height="36"><span data-game>Thornvale</span></a>
   <nav>
-    <a href="#videos">Videos</a>
-    <a href="#features">Features</a>
-    <a href="#bestiary">Bestiary</a>
     <a href="#story">Story</a>
-    <a href="#press">Press kit</a>
+    <a href="#play">How it plays</a>
+    <a href="#valley">The valley</a>
+    <a href="#bestiary">Bestiary</a>
+    <a href="press.html">Press kit</a>
   </nav>
   <a class="btn btn-gold btn-sm" data-signup href="#signup-soon">Join the playtest</a>
 </header>
 
 <!-- ============ HERO ============ -->
 <section class="hero" id="top">
-  <div class="hero-bg" style="background-image:url(media/shots/river_bridge.jpg)"></div>
+  <div class="stars" aria-hidden="true"></div>
+  <img class="moon" src="media/icons/small_moon.png" alt="" aria-hidden="true">
   <div class="hero-inner">
     <div class="hero-copy">
       <span class="tag tag-green">Android playtest · small group · free</span>
       <h1 class="logo" aria-label="Thornvale"><span data-game>Thornvale</span></h1>
-      <p class="pitch" data-pitch>A pocket-sized MMO of wolves, loot and the restless dead, built for thumbs and short sessions.</p>
+      <p class="pitch" data-pitch>A cozy, funny pocket MMO in a valley where nobody can sleep. Not even the dead.</p>
       <div class="hero-cta">
         <a class="btn btn-gold btn-lg" data-signup href="#signup-soon">Join the playtest</a>
-        <a class="btn btn-wood btn-lg" href="#videos">Watch it move</a>
+        <a class="btn btn-wood btn-lg" href="#story">Meet the sleepless</a>
       </div>
       <p class="fine signup-note" hidden>Sign-ups open soon. Check back in a few days.</p>
     </div>
-    <div class="hero-cast" aria-hidden="true">
-      <img class="loot l0" src="media/icons/gold.png" alt=""><img class="loot l1" src="media/icons/embercap.png" alt=""><img class="loot l2" src="media/icons/embercap_tonic.png" alt=""><img class="loot l3" src="media/icons/thornwolf_fang.png" alt="">
-      <img class="sticker s-tobin bob" src="media/stickers/tobin_attack.png" alt="">
-      <div class="bubble b-tobin">You first!</div>
-      <img class="sticker s-wolf bob-2" src="media/stickers/thornwolf_attack.png" alt="">
-      <img class="sticker s-hero bob-3" src="media/stickers/warrior_epic_attack.png" alt="">
+    <div class="hero-phone">
+      <div class="phone"><video class="loop" muted loop playsinline preload="none" poster="media/video/play.jpg" src="media/video/play.mp4" aria-label="Gameplay: walking through town, fighting wolves, holding the gate at night and fighting the Barrow King"></video></div>
+      <img class="sticker s-tobin bob" src="media/stickers/tobin_attack.png" alt="" aria-hidden="true">
+      <div class="bubble b-tobin" aria-hidden="true">You first!</div>
     </div>
   </div>
-  <svg class="wave" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0,40 C180,90 360,0 540,30 C720,60 900,90 1080,50 C1260,10 1350,30 1440,45 L1440,90 L0,90 Z"/></svg>
 </section>
 
-<!-- ============ QUICK FACTS STRIP ============ -->
-<section class="strip">
-  <div class="loot-row" aria-hidden="true"><img class="loot l0" src="media/icons/gold.png" alt=""><img class="loot l1" src="media/icons/goblin_trinket.png" alt=""><img class="loot l2" src="media/icons/sealed_letter.png" alt=""><img class="loot l3" src="media/icons/embercap.png" alt=""><img class="loot l4" src="media/icons/torn_satchel.png" alt=""><img class="loot l5" src="media/icons/gold.png" alt=""></div>
-  <div class="chip"><b>Lv 1–10</b><span>one zone, one town</span></div>
-  <div class="chip"><b>13 quests</b><span>+ 6 bounties</span></div>
-  <div class="chip"><b>1 dungeon</b><span>1–3 players</span></div>
+<!-- ============ QUICK FACTS ============ -->
+<section class="strip" aria-label="What's in the playtest">
+  <div class="chip"><b>26 quests</b><span>+ 6 daily bounties</span></div>
+  <div class="chip"><b>Levels 1–10</b><span>one hand-built valley</span></div>
   <div class="chip"><b>3 classes</b><span>tank · damage · healer</span></div>
-  <div class="chip"><b>Every 20 min</b><span>The Dead Rise</span></div>
+  <div class="chip"><b>1 dungeon</b><span>for 1–3 players</span></div>
+  <div class="chip"><b>0 hours</b><span>of sleep, combined</span></div>
 </section>
 
-<!-- ============ VIDEOS + GALLERY ============ -->
-<section class="section" id="videos">
-  <h2 class="title">See it in action</h2>
-  <p class="lede">The teaser is staged in the game's own world with its own characters. Gameplay videos are on their way.</p>
-  <div class="videos" data-videos></div>
+<!-- ============ STORY ============ -->
+<section class="section story" id="story">
+  <div class="story-copy">
+    <h2 class="title">Nobody has slept for a month</h2>
+    <p>Not the shepherds, not the goblins, and certainly not the dead, who keep climbing out of Barrow Hill to complain about it.</p>
+    <p>You’ve come to <b>Hearthmoor</b> to join the Watch. So has <b>Tobin</b>: cheerful, brave, not very good at any of it, and wearing pauldrons two sizes too big. He has decided you’re best friends.</p>
+    <p><b>Captain Hale</b> has a form for all this. The form is quite long.</p>
+  </div>
+  <figure class="film">
+    <video controls playsinline preload="none" poster="media/video/next-of-kin.jpg" src="media/video/next-of-kin.mp4"></video>
+    <figcaption>Signing up for the Watch. Thirty seconds, straight from the game. Sound on.</figcaption>
+  </figure>
+</section>
 
-  <div class="gallery">
-    <figure class="shot wide"><a href="media/shots/wolfrun.jpg"><img loading="lazy" src="media/shots/wolfrun.jpg" alt="A warrior and Tobin fighting Thornwolves in Wolfrun Fields"></a><figcaption>Wolfrun Fields: you, Tobin and some very rude wolves</figcaption></figure>
-    <figure class="shot"><a href="media/shots/camp.jpg"><img loading="lazy" src="media/shots/camp.jpg" alt="Players raiding the Briar Goblin camp"></a><figcaption>Breaking up the Raiders' Camp</figcaption></figure>
-    <figure class="shot"><a href="media/shots/grizzle.jpg"><img loading="lazy" src="media/shots/grizzle.jpg" alt="A party of three facing Old Grizzle"></a><figcaption>Old Grizzle. Bring friends.</figcaption></figure>
-    <figure class="shot"><a href="media/shots/throne.jpg"><img loading="lazy" src="media/shots/throne.jpg" alt="A party facing the Barrow King in his throne room"></a><figcaption>The Barrow King's throne room</figcaption></figure>
-    <figure class="shot"><a href="media/shots/hearthmoor.jpg"><img loading="lazy" src="media/shots/hearthmoor.jpg" alt="The champion statue in Hearthmoor"></a><figcaption>Hearthmoor's champion statue</figcaption></figure>
-    <figure class="shot wide right"><a href="media/shots/ui_quests.jpg"><img loading="lazy" src="media/shots/ui_quests.jpg" alt="The quest log"></a><figcaption>The quest log: travel there with one tap</figcaption></figure>
-    <figure class="shot"><a href="media/shots/ui_bag.jpg"><img loading="lazy" src="media/shots/ui_bag.jpg" alt="The bag and equipment screen"></a><figcaption>Loot, sockets and the green ▲ for upgrades</figcaption></figure>
-    <figure class="shot"><a href="media/shots/fishing.jpg"><img loading="lazy" src="media/shots/fishing.jpg" alt="Players fishing at Bridge Pool on the Millbrook"></a><figcaption>Fishing at Bridge Pool</figcaption></figure>
-    <figure class="shot"><a href="media/shots/forge.jpg"><img loading="lazy" src="media/shots/forge.jpg" alt="Torvin the Smith hammering at his forge"></a><figcaption>Torvin at the forge. Bring ore.</figcaption></figure>
-    <figure class="shot"><a href="media/shots/emotes.jpg"><img loading="lazy" src="media/shots/emotes.jpg" alt="Three players emoting by the Hearthmoor bounty board"></a><figcaption>Wave, cheer, spin: Hearthmoor square</figcaption></figure>
+<!-- ============ HOW IT PLAYS ============ -->
+<section class="section" id="play">
+  <h2 class="title">How it plays</h2>
+  <div class="row">
+    <div class="clip"><video class="loop" muted loop playsinline preload="none" poster="media/video/night.jpg" src="media/video/night.mp4" aria-label="The first night: a crowd of the dead crosses the bridge and the Watch runs back through the gate"></video></div>
+    <div class="row-copy">
+      <h3>Your first shift goes badly</h3>
+      <p>The game opens on the bridge at night, with you, Tobin, the Captain and a few of the dead. Then the rest of the dead. You learn to walk, hit and run away, in that order.</p>
+    </div>
+  </div>
+  <div class="row flip">
+    <div class="clip"><video class="loop" muted loop playsinline preload="none" poster="media/video/dodge.jpg" src="media/video/dodge.mp4" aria-label="Dodging out of the Barrow King’s red circle, then hitting back for 114"></video></div>
+    <div class="row-copy">
+      <h3>Dodge it, then hit back</h3>
+      <p>Big hits draw a red circle first. Swipe out of it and the enemy is left wide open for a moment. That’s when you spend everything: hold Strike to build up, then let the glowing buttons go.</p>
+    </div>
+  </div>
+  <div class="row">
+    <div class="clip clip-ui"><img loading="lazy" src="media/shots/ui_form.jpg" alt="Form 7: Attendance, with seven daily rewards ending in a Perfect Attendance Ribbon"></div>
+    <div class="row-copy">
+      <h3>The Captain takes attendance</h3>
+      <p>Form 7: one stamp a day, seven stamps to a ribbon. Miss a day and you lose nothing. “The form waits. It’s good at that.”</p>
+    </div>
   </div>
 </section>
 
-<!-- ============ FEATURES ============ -->
-<section class="section section-parchment" id="features">
-  <svg class="wave wave-top" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0,50 C240,0 480,90 720,40 C960,0 1200,70 1440,30 L1440,0 L0,0 Z"/></svg>
-  <h2 class="title ink">What's in the playtest</h2>
-  <p class="lede ink">One zone, done properly. Everything below is in the build you'd be playing.</p>
-
+<!-- ============ CLASSES ============ -->
+<section class="section section-parchment" id="classes">
+  <h2 class="title ink">Three ways to stay up late</h2>
+  <div class="classes">
+    <figure><img loading="lazy" src="media/stickers/warrior_guard.png" alt=""><figcaption><b>Warrior</b><small>Tank</small><span>Holds the line, breaks spells with a buckler, and finishes what’s left.</span></figcaption></figure>
+    <figure><img loading="lazy" src="media/stickers/emberwright.png" alt=""><figcaption><b>Emberwright</b><small>Damage</small><span>Turns glowing mushrooms into fire. Has thought about the hat.</span></figcaption></figure>
+    <figure><img loading="lazy" src="media/stickers/hearthkeeper.png" alt=""><figcaption><b>Hearthkeeper</b><small>Healer</small><span>Keeps everyone warm and standing. Mostly standing.</span></figcaption></figure>
+  </div>
+  <h2 class="title ink">Also in the playtest</h2>
   <div class="features">
     <article class="feat">
-      <div class="feat-icon"><img src="media/icons/strike_warrior.png" alt=""></div>
-      <h3>Tap, hold, smash</h3>
-      <p>Hold the Strike button to build <b>Grit</b>; every fifth hit lands a Heavy Strike. Your abilities glow when it's their moment: Wide Swing for a pack, Buckler Smash to break a cast, Finishing Blow to end it.</p>
-    </article>
-    <article class="feat">
-      <div class="feat-icon"><img src="media/icons/hud_guide.png" alt=""></div>
-      <h3>No thumb fatigue</h3>
-      <p>Tap to move, or tap a quest and auto-travel takes the roads and bridges for you. A floating thumbstick is there if you want it.</p>
+      <div class="feat-icon"><img src="media/icons/battle_shout.png" alt=""></div>
+      <h3>Better together</h3>
+      <p>Parties of three, made in two taps. Kills and XP are shared, groups get a bonus, and you can trade loot with anyone nearby.</p>
     </article>
     <article class="feat">
       <div class="feat-icon"><img src="media/icons/barrow_kings_crown.png" alt=""></div>
       <h3>Gear you can see</h3>
-      <p>Every rarity changes how you look, all the way up to the Barrow King's glowing purple set. Inspect anyone you meet, then go and get yours.</p>
-    </article>
-    <article class="feat">
-      <div class="feat-icon"><img src="media/icons/battle_shout.png" alt=""></div>
-      <h3>Better together</h3>
-      <p>Party up in two taps. Kill credit and XP are shared, groups get a bonus, and you can trade loot with anyone nearby.</p>
-    </article>
-    <article class="feat">
-      <div class="feat-icon"><img src="media/icons/grave_dust.png" alt=""></div>
-      <h3>A world that fights back</h3>
-      <p><b>The Dead Rise</b> on Barrow Hill every 20 minutes: hold the hill through three waves and a Risen Champion. Rare named beasts wander in when you least expect them.</p>
-    </article>
-    <article class="feat">
-      <div class="feat-icon"><img src="media/icons/hud_map.png" alt=""></div>
-      <h3>Worth wandering</h3>
-      <p>The map starts fogged. Find landmarks, read lore stones, crack open hidden chests, swim the Millbrook when the bridge is too far.</p>
+      <p>You arrive in rags. Every tier changes how you look, up to the Barrow King’s glowing purple set.</p>
     </article>
     <article class="feat">
       <div class="feat-icon"><img src="media/icons/barrow_kings_cleaver.png" alt=""></div>
       <h3>The Hollow Barrow</h3>
-      <p>A dungeon for one to three. Interrupt the Bonecaller's Bone Bolt, dodge the Grave Slam, and stop the King summoning the Fallen.</p>
+      <p>A dungeon for one to three. Every win pays the King’s <b>ingots</b> toward his armour, and sometimes a finished piece.</p>
     </article>
     <article class="feat">
-      <div class="feat-icon"><img src="media/icons/buff_hearthkeeper.png" alt=""></div>
-      <h3>Three ways to play</h3>
-      <p>The <b>Warrior</b> holds the line, the <b>Emberwright</b> turns Embercap into flame, the <b>Hearthkeeper</b> keeps everyone warm and standing. Each with its own gear.</p>
+      <div class="feat-icon"><img src="media/icons/grave_dust.png" alt=""></div>
+      <h3>The hill gets up</h3>
+      <p><b>The Dead Rise</b> every 20 minutes. Once a night the bell rings for <b>The Big Rising</b>, and the whole hill gets up at once.</p>
     </article>
     <article class="feat">
       <div class="feat-icon"><img src="media/icons/hud_cook.png" alt=""></div>
-      <h3>Seven trades to learn</h3>
-      <p>Fish the Millbrook and cook what you catch for <b>Well Fed</b>. Mine copper and iron, smith at Torvin's forge, then skin, tan and tailor. Every skill has its own levels.</p>
+      <h3>Seven trades</h3>
+      <p>Fish the Millbrook, cook the catch, mine, smith, skin, tan and tailor. Each has its own levels.</p>
     </article>
     <article class="feat">
-      <div class="feat-icon"><img src="media/icons/shop_smith.png" alt=""></div>
-      <h3>A town that's awake</h3>
-      <p>Torvin hammers at his forge, the Captain paces his post, bounties go up on the board. Wave, cheer or jump with whoever's passing through Hearthmoor.</p>
+      <div class="feat-icon"><img src="media/icons/embercap_tonic.png" alt=""></div>
+      <h3>The Ember Mug</h3>
+      <p>A beer hall you can walk into. Dilly pours draughts that make you hit harder, move faster or stand longer.</p>
+    </article>
+    <article class="feat">
+      <div class="feat-icon"><img src="media/icons/sheep_tag.png" alt=""></div>
+      <h3>The Collection</h3>
+      <p>Landmarks, old stones, rare beasts, eight numbered sheep. Finish a page and wear the title.</p>
+    </article>
+    <article class="feat">
+      <div class="feat-icon"><img src="media/icons/hud_guide.png" alt=""></div>
+      <h3>Kind to thumbs</h3>
+      <p>Tap a quest and your character walks there, roads, bridges and all. Or take the thumbstick yourself.</p>
     </article>
   </div>
+</section>
 
-  <div class="classes" aria-hidden="true">
-    <figure><img src="media/stickers/warrior_guard.png" alt=""><figcaption>Warrior</figcaption></figure>
-    <figure><img src="media/stickers/emberwright.png" alt=""><figcaption>Emberwright</figcaption></figure>
-    <figure><img src="media/stickers/hearthkeeper.png" alt=""><figcaption>Hearthkeeper</figcaption></figure>
+<!-- ============ THE VALLEY ============ -->
+<section class="section" id="valley">
+  <h2 class="title">One valley, wide awake</h2>
+  <p class="lede">Ten places to find, by day and by night. The map starts in fog.</p>
+  <a class="map" href="media/shots/ui_map.jpg"><img loading="lazy" src="media/shots/ui_map.jpg" alt="The in-game map of Thornvale, from Nodding Farm in the south to Barrow Hill in the north"></a>
+  <div class="gallery">
+    <figure class="shot"><a href="media/shots/farm.jpg"><img loading="lazy" src="media/shots/farm.jpg" alt="A Hearthkeeper at Nodding Farm with numbered sheep"></a><figcaption>Nodding Farm. The sheep are numbered for a reason.</figcaption></figure>
+    <figure class="shot"><a href="media/shots/orchard.jpg"><img loading="lazy" src="media/shots/orchard.jpg" alt="An Emberwright in the Old Orchard beside a heap of pillows"></a><figcaption>The Old Orchard, where the pillows went</figcaption></figure>
+    <figure class="shot"><a href="media/shots/chapel.jpg"><img loading="lazy" src="media/shots/chapel.jpg" alt="A warrior at the flooded Sunken Chapel"></a><figcaption>The Sunken Chapel. Mind the pews.</figcaption></figure>
+    <figure class="shot"><a href="media/shots/hearthmoor.jpg"><img loading="lazy" src="media/shots/hearthmoor.jpg" alt="The champion statue in Hearthmoor"></a><figcaption>Hearthmoor. That could be your statue.</figcaption></figure>
+    <figure class="shot"><a href="media/shots/deadrise.jpg"><img loading="lazy" src="media/shots/deadrise.jpg" alt="Two players facing a Risen Champion and three of the dead"></a><figcaption>The Dead Rise, every 20 minutes</figcaption></figure>
+    <figure class="shot"><a href="media/shots/throne.jpg"><img loading="lazy" src="media/shots/throne.jpg" alt="A party facing the Barrow King in his nightshirt"></a><figcaption>The Barrow King is up, and he is NOT tired</figcaption></figure>
   </div>
-  <svg class="wave" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0,40 C200,90 400,10 720,50 C1040,90 1240,10 1440,40 L1440,90 L0,90 Z"/></svg>
 </section>
 
 <!-- ============ BESTIARY ============ -->
@@ -193,6 +212,12 @@
       <b>Briar Goblin</b><small>Bramble Hollow</small>
       <span class="card-tip">Brews heals mid-fight. Break the cast.</span>
     </button>
+    <button class="card" type="button" data-line="Zzz... five more minutes.">
+      <span class="lvl">Rare · Lv 5</span>
+      <img src="media/stickers/snug.png" alt="">
+      <b>Snug the Well-Rested</b><small>The Old Orchard</small>
+      <span class="card-tip">The only good sleeper in the valley. You'll wake him. You, of all people.</span>
+    </button>
     <button class="card c-elite" type="button" data-line="*Glacial Hide* ...ROOOAR.">
       <span class="lvl">Elite · Lv 6</span>
       <img src="media/stickers/oldgrizzle_attack.png" alt="">
@@ -217,149 +242,36 @@
       <b>Bonecaller</b><small>The Hollow Barrow</small>
       <span class="card-tip">Casts Bone Bolt. Interrupt it.</span>
     </button>
-    <button class="card c-boss" type="button" data-line="Kneel. Or be knelt.">
+    <button class="card c-boss" type="button" data-line="I am NOT tired.">
       <span class="lvl">Boss · Lv 10</span>
-      <img class="crown" src="media/icons/barrow_kings_crown.png" alt="">
       <img src="media/stickers/barrowking_attack.png" alt="">
       <b>The Barrow King</b><small>His throne room</small>
-      <span class="card-tip">Grave Slam. Summon the Fallen. Enrages at six minutes.</span>
+      <span class="card-tip">Grave Slam. Summon the Fallen. Has been awake for a month.</span>
     </button>
   </div>
-  <p class="fine center">Also out there: three rare named beasts, the Thornback Matriarch, the Briar Chieftain and the Barrow Wight. Keep your eyes open.</p>
-</section>
-
-<!-- ============ STORY ============ -->
-<section class="section story" id="story">
-  <div class="story-art" aria-hidden="true">
-    <img class="loot l0" src="media/icons/embercap.png" alt=""><img class="loot l1" src="media/icons/gold.png" alt=""><img class="loot l2" src="media/icons/thornwolf_fang.png" alt="">
-    <img class="sticker s-story bob" src="media/stickers/tobin_attack.png" alt="">
-    <div class="bubble b-story">Did you see that? We did that. Mostly you, but we did that.</div>
-  </div>
-  <div class="story-copy">
-    <h2 class="title">The story so far</h2>
-    <p>You came to <b>Hearthmoor</b> to join the Watch. So did <b>Tobin</b>: cheerful, brave, not very good at any of it, and wearing borrowed pauldrons two sizes too big. He has decided you're best friends.</p>
-    <p>Captain Hale sends you both into Wolfrun Fields to thin out the Thornwolves. Tobin is sure he will be a natural. He is not.</p>
-    <p>Across the Millbrook the land gets meaner: goblin raiders in Bramble Hollow, a frost beast called Old Grizzle down from the peaks, and on Barrow Hill, graves that will not stay shut.</p>
-    <p>Under the hill lies the <b>Hollow Barrow</b>. Something down there still wears a crown, and the dead it takes don't stay down.</p>
-  </div>
+  <p class="fine center">Also out there: more rare named sleepers, the Thornback Matriarch, the Briar Chieftain and the Barrow Wight. Keep your eyes open.</p>
 </section>
 
 <!-- ============ PLAYTEST CTA ============ -->
 <section class="section cta" id="playtest">
   <img class="sticker s-cta-l bob-2" src="media/stickers/briargoblin_attack.png" alt="" aria-hidden="true">
   <img class="sticker s-cta-r bob-3" src="media/stickers/oldgrizzle_attack.png" alt="" aria-hidden="true">
-  <h2 class="title">Help us find the fun</h2>
-  <p class="lede">We're looking for a small group of playtesters on <b>Android</b>. Play as much or as little as you like, party up if you want, and tell us honestly what you think. You get in early and help shape the game.</p>
-  <ul class="ticks">
-    <li>An Android phone and a Google account. After you sign up, you join our tester group and install Thornvale from Google Play; updates arrive through the Play Store like any other app</li>
-    <li>Play when you can: even one session helps, and coming back over a few days helps most</li>
-    <li>A short survey at the end. Progress may be wiped after the test.</li>
-  </ul>
+  <h2 class="title">Can’t sleep either?</h2>
+  <p class="lede">We’re looking for a small group of testers on <b>Android</b>. Play as much or as little as you like, then tell us honestly what you think.</p>
+  <ol class="steps">
+    <li><b>Sign up</b><span>with the Google account on your phone</span></li>
+    <li><b>Get your invite</b><span>and install from Google Play</span></li>
+    <li><b>Play over two weeks</b><span>coming back for a few days helps most</span></li>
+  </ol>
   <a class="btn btn-gold btn-lg" data-signup href="#signup-soon">Sign me up</a>
   <p class="fine signup-note" hidden>Sign-ups open soon. Check back in a few days.</p>
-</section>
-
-<!-- ============ PRESS KIT ============ -->
-<section class="section section-parchment press" id="press">
-  <svg class="wave wave-top" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0,30 C300,90 600,0 900,40 C1150,70 1300,20 1440,50 L1440,0 L0,0 Z"/></svg>
-  <h2 class="title ink">Press kit</h2>
-  <p class="lede ink">Everything here is free to use in coverage of <span data-game>Thornvale</span>. <a href="https://github.com/shaanamin13/game-site/releases/download/press-kit/press-kit.zip">Download it all (.zip, 24 MB)</a>.</p>
-
-  <div class="press-grid">
-    <div class="panel factsheet">
-      <h3>Fact sheet</h3>
-      <dl>
-        <dt>Game</dt><dd><span data-game>Thornvale</span> (working title)</dd>
-        <dt>Developer</dt><dd><span data-studio>Tinderfox Games</span> (independent, solo)</dd>
-        <dt>Genre</dt><dd>Mobile MMO: quests, loot, parties, dungeon</dd>
-        <dt>Platform</dt><dd>Android (closed playtest). iOS planned.</dd>
-        <dt>Status</dt><dd>Vertical slice, closed playtest</dd>
-        <dt>Release</dt><dd>To be announced</dd>
-        <dt>Price</dt><dd>Free playtest</dd>
-        <dt>Players</dt><dd>Online, shared world; parties of up to 3</dd>
-        <dt>Engine</dt><dd>Unity (URP)</dd>
-        <dt>Language</dt><dd>English</dd>
-        <dt>Contact</dt><dd><a data-contact href="mailto:tinderfoxgames@gmail.com">tinderfoxgames@gmail.com</a></dd>
-      </dl>
-    </div>
-
-    <div class="panel">
-      <h3>Short description</h3>
-      <p class="copyable" id="desc-short"><span data-game>Thornvale</span> is a mobile MMO built for thumbs and short sessions. Quest with a terrible new friend, loot gear you can see, party up for the Hollow Barrow and take down the Barrow King, one coffee break at a time.</p>
-      <button class="btn btn-wood btn-sm" data-copy="desc-short" type="button">Copy</button>
-
-      <h3>Long description</h3>
-      <div class="copyable" id="desc-long">
-        <p><span data-game>Thornvale</span> is a mobile MMO that brings the steady reward loop of classic online role-playing games to a phone: always another level, another item, another quest within a few minutes.</p>
-        <p>You arrive in Hearthmoor as a recruit for the Watch, alongside Tobin, who is cheerful, brave and not very good at it. From the town, the zone of Thornvale opens out across Wolfrun Fields, Bramble Hollow and Barrow Hill, split by the Millbrook river. There are 13 quests and 6 repeatable bounties, landmarks to discover, lore stones and hidden chests, rare named beasts, a world event, The Dead Rise, that calls everyone to Barrow Hill every 20 minutes, and quieter hours too: fishing the Millbrook and cooking what you catch.</p>
-        <p>Combat is made for one thumb: hold Strike to build Grit, and spend it on abilities that glow when it's their moment. Tap to move or let auto-travel walk you there. Pick the Warrior, the Emberwright or the Hearthkeeper, party up in two taps with shared XP, and trade with the players around you.</p>
-        <p>At the end of the road waits the Hollow Barrow, a dungeon for one to three players, and the Barrow King, whose six-piece set glows purple on anyone who earns it. The first party to clear it is named on the champion statue in Hearthmoor.</p>
-      </div>
-      <button class="btn btn-wood btn-sm" data-copy="desc-long" type="button">Copy</button>
-    </div>
-
-    <div class="panel">
-      <h3>Features</h3>
-      <ul class="ticks ink">
-        <li>One-thumb combat: hold Strike to build Grit, spend it on abilities that glow when it's their moment</li>
-        <li>Tap-to-move and auto-travel; optional floating thumbstick</li>
-        <li>Three classes: Warrior (tank), Emberwright (damage), Hearthkeeper (healer), each with its own gear</li>
-        <li>Levels 1–10 across one hand-built zone with a town, a river and a dozen landmarks</li>
-        <li>13 quests plus 6 repeatable bounties on the town board</li>
-        <li>Fishing and cooking, each levelling on its own; food gives Well Fed</li>
-        <li>Emotes and jumping</li>
-        <li>World event: The Dead Rise, every 20 minutes on Barrow Hill</li>
-        <li>An elite and three rare named beasts</li>
-        <li>The Hollow Barrow dungeon (1–3 players) and the Barrow King boss</li>
-        <li>Visible gear tiers, up to a glowing six-piece epic set</li>
-        <li>Parties of three with shared XP and kill credit; player trade; zone and party chat</li>
-        <li>Companion: Tobin, your first friend in Hearthmoor</li>
-      </ul>
-    </div>
-
-    <div class="panel">
-      <h3>Logo and icon</h3>
-      <div class="brand-assets">
-        <a class="asset" href="press/logo/logo.svg" download><span class="logo logo-sm"><span data-game>Thornvale</span></span><small>Logo (SVG)</small></a>
-        <a class="asset" href="press/logo/icon_1024.png" download><img src="press/logo/icon_512.png" alt="App icon" width="120" height="120"><small>App icon (1024 px PNG)</small></a>
-      </div>
-      <h3>Credits</h3>
-      <p class="small">Art from the <b>KayKit</b> and <b>Quaternius</b> CC0 collections, with models, textures and UI made in-house in Blender. Thank you to both for sharing their work.</p>
-    </div>
-  </div>
-
-  <h3 class="ink center">Screenshots</h3>
-  <p class="fine ink center">Full size (1920×1080 or 1280×720 PNG). Click to download.</p>
-  <div class="press-shots">
-    <a href="press/screenshots/wolfrun.png" download><img loading="lazy" src="media/shots/wolfrun.jpg" alt="Wolfrun Fields"></a>
-    <a href="press/screenshots/camp.png" download><img loading="lazy" src="media/shots/camp.jpg" alt="The Raiders' Camp"></a>
-    <a href="press/screenshots/grizzle.png" download><img loading="lazy" src="media/shots/grizzle.jpg" alt="Old Grizzle"></a>
-    <a href="press/screenshots/deadrise.png" download><img loading="lazy" src="media/shots/deadrise.jpg" alt="The Dead Rise"></a>
-    <a href="press/screenshots/throne.png" download><img loading="lazy" src="media/shots/throne.jpg" alt="The Barrow King"></a>
-    <a href="press/screenshots/hearthmoor.png" download><img loading="lazy" src="media/shots/hearthmoor.jpg" alt="Hearthmoor"></a>
-    <a href="press/screenshots/ui_quests.png" download><img loading="lazy" src="media/shots/ui_quests.jpg" alt="Quest log"></a>
-    <a href="press/screenshots/ui_bag.png" download><img loading="lazy" src="media/shots/ui_bag.jpg" alt="Bag"></a>
-    <a href="press/screenshots/fishing.png" download><img loading="lazy" src="media/shots/fishing.jpg" alt="Fishing on the Millbrook"></a>
-    <a href="press/screenshots/cooking.png" download><img loading="lazy" src="media/shots/cooking.jpg" alt="Cooking at the campfire"></a>
-    <a href="press/screenshots/mining.png" download><img loading="lazy" src="media/shots/mining.jpg" alt="Mining copper"></a>
-    <a href="press/screenshots/forge.png" download><img loading="lazy" src="media/shots/forge.jpg" alt="Torvin's forge"></a>
-    <a href="press/screenshots/emotes.png" download><img loading="lazy" src="media/shots/emotes.jpg" alt="Emotes in Hearthmoor"></a>
-    <a href="press/screenshots/river_bridge.png" download><img loading="lazy" src="media/shots/river_bridge.jpg" alt="The Millbrook"></a>
-    <a href="press/screenshots/lm_watchtower.png" download><img loading="lazy" src="media/shots/lm_watchtower.jpg" alt="The Old Watchtower"></a>
-    <a href="press/screenshots/lm_gate.png" download><img loading="lazy" src="media/shots/lm_gate.jpg" alt="The Barrow Gate"></a>
-    <a href="press/screenshots/lm_stones.png" download><img loading="lazy" src="media/shots/lm_stones.jpg" alt="The Standing Stones"></a>
-  </div>
-
-  <div class="panel contact">
-    <h3>Contact</h3>
-    <p>Press, playtest and everything else: <a data-contact href="mailto:tinderfoxgames@gmail.com">tinderfoxgames@gmail.com</a></p>
-  </div>
+  <p class="fine">Free, with no ads and nothing to buy. Progress may be wiped after the test. Ages 16 and up.</p>
 </section>
 
 <footer class="foot">
   <img src="media/stickers/thornwolf_attack.png" alt="" class="foot-wolf" aria-hidden="true">
   <p>© <span data-year>2026</span> <span data-studio>Tinderfox Games</span>. <span data-game>Thornvale</span> is a work in progress: everything you see may change.</p>
-  <p><a href="terms.html">Terms of service</a> · <a href="privacy.html">Privacy policy</a></p>
+  <p><a href="press.html">Press kit</a> · <a href="terms.html">Terms of service</a> · <a href="privacy.html">Privacy policy</a> · <a href="delete-account.html">Delete your account</a></p>
 </footer>
 
 <div class="toast" role="status" aria-live="polite"></div>

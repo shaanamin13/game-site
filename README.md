@@ -2,12 +2,14 @@
 
 The marketing site for the game (working title Thornvale), kept apart from the game repo `mobile-mmo`.
 
-One static page: plain HTML, CSS and a little JavaScript, no build step. It is for recruiting playtesters and for press.
+Two static pages (plus terms, privacy and account deletion): plain HTML, CSS and a little JavaScript, no build step. It is for recruiting playtesters and for press.
 
 ```
 index.html          the page
+press.html          the press kit page
+fonts/              Barlow Condensed (the game's lettering) and its licence
 css/site.css        all styling
-js/config.js        name, pitch, sign-up link, contact, videos  ← edit this
+js/config.js        name, pitch, sign-up link, contact  ← edit this
 js/site.js          fills the page from config.js, plus the small animations
 media/shots/        web-size screenshots (JPEG)
 media/stickers/     creature and hero cut-outs (transparent PNG)
@@ -45,20 +47,12 @@ grep -rl Thornvale . --include=*.html --include=*.md --include=*.svg | xargs sed
 Then run `./make-press-zip.sh --upload`. Place names like "Thornvale" for the zone are the same word today, so read the diff.
 
 ## Videos
-The page has three marked video slots (`videos` in `js/config.js`). Each takes an `.mp4`/`.webm` path or a YouTube
-embed URL (`https://www.youtube-nocookie.com/embed/ID`). Ways to record:
-- **Phone (best for "real" feel):** Android's built-in screen recorder (Quick Settings → Screen record) on the
-  playtest build. Turn on "show touches" so viewers see the taps.
-- **Unity Recorder** (package `com.unity.recorder`, a download, so add it yourself): Window → General → Recorder,
-  a Movie recorder at 1920×1080, 30 or 60 fps, MP4, while in Play mode. Good for clean trailer shots.
-- Keep clips short: 30–60 s for the trailer, 20–30 s for combat and the dungeon. Put files in `media/video/`
-  and keep each under ~20 MB, or host them on YouTube.
-
-**The teaser** (first slot) is cut from the cinematic shots: render them with `tools/TrailerShots.cs` on a clone,
-`trailer/encode-shots.sh <frames dir>`, then `trailer/make-teaser.sh`. It writes `media/video/teaser.mp4` + `.jpg`
-for the site and a higher-quality master in `trailer/out/` (not committed). Captions and the end card are
-`trailer/cards/card.html`; the shot order, trims and caption text are the plan at the top of `make-teaser.sh`.
-Shot list and recording guide for the other videos: `trailer/SHOTLIST.md`.
+All in `media/video/`, cut 2026-12-27 from the real game (a test build on the Mac), named in `index.html`:
+- `play.mp4` (the phone at the top), `night.mp4`, `dodge.mp4`: silent loops, played while on screen (`video.loop` in `js/site.js`).
+- `next-of-kin.mp4`: the sign-up scene with sound; the visitor presses play.
+Each has a `.jpg` of the same name as its poster. To film new ones: in the game repo, `tools/dev/play-cast.py` with a `film name seconds`
+step (PLAY_W=1360 PLAY_H=800, then crop the bottom 36 rows: they hold the "Development Build" mark). The evening before the Big Rising
+is dark, so film daylight outside those hours. Keep loops under about 3 MB. The older cinematic teaser lives in git history (`trailer/` made it).
 
 ## Hosting
 Live on GitHub Pages: https://shaanamin13.github.io/game-site/ (from `main`, root folder; updates a minute or so after a push).

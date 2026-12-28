@@ -29,27 +29,19 @@
     } else { a.target = "_blank"; a.rel = "noopener"; }
   });
 
-  // Videos: a player when there's a source, a marked slot when there isn't.
-  var box = document.querySelector("[data-videos]");
-  (S.videos || []).forEach(function (v) {
-    var d = document.createElement("div");
-    d.className = "video";
-    if (v.src && /youtube|vimeo/.test(v.src)) {
-      d.innerHTML = '<iframe loading="lazy" allowfullscreen allow="encrypted-media; picture-in-picture"></iframe>';
-      d.firstChild.src = v.src; d.firstChild.title = v.title;
-    } else if (v.src) {
-      var vid = document.createElement("video");
-      vid.controls = true; vid.preload = "none"; vid.playsInline = true;
-      if (v.poster) vid.poster = v.poster;
-      vid.src = v.src; d.appendChild(vid);
-    } else {
-      d.className += " video-slot";
-      if (v.poster) d.style.backgroundImage = "url(" + v.poster + ")";
-      d.innerHTML = '<div class="vs"><div class="play"></div><b></b><span class="soon">Video coming soon</span></div>';
-      d.querySelector("b").textContent = v.title;
-    }
-    box && box.appendChild(d);
-  });
+  // Silent gameplay loops: they load and play only while on screen. With reduced motion they wait for a tap instead.
+  var quiet = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var loops = document.querySelectorAll("video.loop");
+  if (quiet || !window.IntersectionObserver) loops.forEach(function (v) { v.controls = true; });
+  else {
+    var watch = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (e.isIntersecting) { var p = e.target.play(); if (p) p.catch(function () { e.target.controls = true; }); }
+        else e.target.pause();
+      });
+    }, { threshold: .25 });
+    loops.forEach(function (v) { watch.observe(v); });
+  }
 
   // Bestiary: tap a card, it boings and says something.
   document.querySelectorAll(".card").forEach(function (c) {
@@ -93,7 +85,6 @@
       ], { duration: 1100 + Math.random() * 400, easing: "cubic-bezier(.2,.7,.4,1)" }).onfinish = (function (n) { return function () { n.remove(); }; })(c);
     }
   }
-  document.querySelectorAll(".loot").forEach(function (l) { l.addEventListener("click", function () { burst(l); }); });
 
   var t = document.querySelector(".toast"), tt;
   function toast(msg) {
