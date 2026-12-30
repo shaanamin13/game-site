@@ -37,6 +37,22 @@ Look at it locally: `python3 -m http.server 8080`, then open http://127.0.0.1:80
 - **Press zip:** after changing anything in `press/`, run `./make-press-zip.sh --upload`. The zip isn't committed;
   the page links to the copy on the `press-kit` GitHub release.
 
+## Retake for the ember story (2026-12-29)
+The words follow the new story (the lights are going out, and you carry the fire back). Some pictures and clips still show the old one.
+When a file is retaken, keep its name and take its line off this list.
+
+Must be retaken:
+- `media/video/next-of-kin.mp4` and `.jpg`: the whole film is about the music box. It's off the page; `index.html` has a comment that says how to put
+  it back (the new scene is at the hearth). `town.jpg` stands in for it.
+- `media/shots/orchard.jpg` and `press/screenshots/orchard.png`: the pillows under the tree are now lamps. Off both pages, but the PNG still goes
+  into the press zip, so retake or delete it before `./make-press-zip.sh --upload`.
+
+Show an older version of something that's still in the game:
+- `media/video/night.mp4`, `play.mp4` (its night part) and `play_first_night` (.jpg, .png): the dead carry unlit lanterns now.
+- `deadrise` (.jpg, .png) and `media/stickers/restlessdead_attack.png`: the same, no lanterns. `deadrise.jpg` is also behind the share card.
+- `town` and `hearthmoor` (.jpg, .png): from before the town had its hearth.
+- `media/shots/ui_map.jpg`: check the Old Orchard's little picture (it was the pillow tree).
+
 ## Renaming the game (#19)
 Change `name` in `js/config.js`: headings, the logo, the page title and the press text follow it. The HTML also has
 "Thornvale" as plain text so it reads without JavaScript and in link previews; to change that too:
