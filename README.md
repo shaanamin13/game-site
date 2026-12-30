@@ -44,15 +44,9 @@ When a file is retaken, keep its name and take its line off this list.
 Done 2026-12-30: `play`, `night` and `dodge` are filmed again, and `gameplay.mp4` (27 s, with sound) took the old sign-up film's place.
 `next-of-kin.mp4` isn't on the page any more; the files are still in `media/video/`.
 
-Must be retaken:
-- `media/shots/orchard.jpg` and `press/screenshots/orchard.png`: the pillows under the tree are now lamps. Off both pages, but the PNG still goes
-  into the press zip, so retake or delete it before `./make-press-zip.sh --upload`.
+Done 2026-12-30, from the version on Google Play: `play_first_night`, `deadrise`, `town`, `hearthmoor` and `orchard` (.jpg, .png), and the share card.
 
-Show an older version of something that's still in the game:
-- `play_first_night` (.jpg, .png): the dead carry unlit lanterns now.
-- `deadrise` (.jpg, .png) and `media/stickers/restlessdead_attack.png`: the same, no lanterns. `deadrise.jpg` is also behind the share card.
-- `town` and `hearthmoor` (.jpg, .png): from before the town had its hearth.
-- `media/shots/ui_map.jpg`: check the Old Orchard's little picture (it was the pillow tree).
+Still an older version: `media/stickers/restlessdead_attack.png` (no lantern).
 
 ## Renaming the game (#19)
 Change `name` in `js/config.js`: headings, the logo, the page title and the press text follow it. The HTML also has
