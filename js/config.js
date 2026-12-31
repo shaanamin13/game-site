@@ -2,7 +2,7 @@
  * Everything that is likely to change lives here.
  *
  * The game's name is not final (#19). Change `name` below and every heading, the page
- * title, the logo and the press text pick it up. The HTML keeps "Thornvale" as plain text
+ * title and the press text pick it up (the logo is a picture, media/logo.svg). The HTML keeps "Thornvale" as plain text
  * so the page still reads with JavaScript off; README.md has a one-line rename for that too.
  */
 window.SITE = {

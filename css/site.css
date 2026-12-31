@@ -243,7 +243,8 @@ p.copyable { padding: 12px 14px; }
   radial-gradient(1px 1px at 260px 240px, #cfd8ff, transparent); background-size: 360px 280px; }
 .moon { position: absolute; width: 104px; left: 37%; top: 34px; filter: drop-shadow(0 0 34px rgba(255,220,132,.65)); }
 .hero-inner { position: relative; max-width: 1320px; margin: 0 auto; padding: 84px 28px 100px; display: grid; grid-template-columns: 1fr 1.25fr; gap: 56px; align-items: center; }
-.hero .logo { font-size: clamp(4.4rem, 9vw, 8rem); transform: none; margin: 16px 0 14px; }
+.hero .logo-art { margin: 10px 0 12px; line-height: 0; }
+.logo-art img { width: 108%; max-width: 680px; height: auto; margin-left: -4%; }
 .pitch { font-size: 1.7rem; line-height: 1.25; }
 .hero-phone { position: relative; }
 .phone { border-radius: 34px; padding: 12px; background: #05070f; border: 3px solid #6474be; box-shadow: 0 30px 60px rgba(0,0,0,.5); }
@@ -341,7 +342,7 @@ p.copyable { padding: 12px 14px; }
   .topbar { gap: 12px; padding: 8px 14px; } .brand { font-size: 1.4rem; gap: 8px; } .brand img { width: 30px; height: 30px; }
   .topbar .btn { white-space: nowrap; padding: 6px 12px; }
   .section { padding: 56px 18px; } .section-parchment { padding: 60px 18px 70px; }
-  .tag { font-size: .88rem; } .pitch { font-size: 1.45rem; } .hero .logo { font-size: 4.6rem; }
+  .tag { font-size: .88rem; } .pitch { font-size: 1.45rem; }
   .hero-cta .btn { width: 100%; text-align: center; }
   .phone { padding: 7px; border-radius: 22px; } .phone video { border-radius: 15px; }
   .s-tobin { width: 112px; bottom: -66px; } .b-tobin { left: 92px; bottom: -52px; font-size: 1.3rem; padding: 6px 14px; }

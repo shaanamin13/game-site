@@ -49,7 +49,7 @@ Done 2026-12-30, from the version on Google Play: `play_first_night`, `deadrise`
 Still an older version: `media/stickers/restlessdead_attack.png` (no lantern).
 
 ## Renaming the game (#19)
-Change `name` in `js/config.js`: headings, the logo, the page title and the press text follow it. The HTML also has
+Change `name` in `js/config.js`: headings, the page title and the press text follow it. The logo is a picture (`media/logo.svg`, copied in `press/logo`) and has to be redrawn. The HTML also has
 "Thornvale" as plain text so it reads without JavaScript and in link previews; to change that too:
 
 ```
