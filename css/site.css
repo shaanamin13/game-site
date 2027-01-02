@@ -212,6 +212,7 @@ p.copyable { padding: 12px 14px; }
 /* ---------- footer ---------- */
 .foot { position: relative; text-align: center; padding: 70px 20px 40px; font-size: .9rem; opacity: .85; }
 .foot-wolf { width: 90px; margin: 0 auto 6px; animation: peek 6s ease-in-out infinite; }
+.foot-studio { display: block; width: 150px; height: auto; margin: 4px auto 14px; }
 
 .toast { position: fixed; left: 50%; bottom: 28px; transform: translate(-50%, calc(100% + 40px)); background: var(--cream); color: var(--wood);
   font: 800 1rem var(--round); padding: 12px 22px; border-radius: 16px; border: 3px solid var(--wood); box-shadow: 0 5px 0 var(--wood);

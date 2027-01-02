@@ -52,4 +52,4 @@ Art from the KayKit and Quaternius CC0 collections, with models, textures and UI
 
 ## Files
 - screenshots/: in-game captures (PNG); the `play_` ones are gameplay with the game's own buttons on
-- logo/logo.svg: wordmark; logo/icon_1024.png, icon_512.png: app icon
+- logo/logo.svg: wordmark; logo/icon_1024.png, icon_512.png: app icon; logo/tinderfox-games.png: studio logo (clear background, for dark pages)
