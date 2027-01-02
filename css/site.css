@@ -47,7 +47,8 @@ h1, h2, h3 { font-family: var(--round); line-height: 1.1; margin: 0 0 .5em; }
 }
 .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--gold);
   font: 800 1.35rem var(--round); letter-spacing: .5px; }
-.brand img { border-radius: 9px; }
+.brand img { width: auto; height: 50px; margin: -4px 0; }
+.brand { transition: opacity .25s, visibility .25s; } .brand.tucked { opacity: 0; visibility: hidden; }
 .topbar nav { display: flex; gap: 18px; margin-left: auto; }
 .topbar nav a { color: var(--cream); text-decoration: none; font: 700 .98rem var(--round); opacity: .85; }
 .topbar nav a:hover { opacity: 1; color: var(--gold); }
@@ -340,7 +341,7 @@ p.copyable { padding: 12px 14px; }
 }
 @media (max-width: 560px) {
   .join { padding: 22px 18px 14px; } .join h2 { font-size: 2.1rem; margin-bottom: 14px; } .join li { padding: 14px; }
-  .topbar { gap: 12px; padding: 8px 14px; } .brand { font-size: 1.4rem; gap: 8px; } .brand img { width: 30px; height: 30px; }
+  .topbar { gap: 12px; padding: 8px 14px; } .brand { font-size: 1.4rem; gap: 8px; } .brand img { height: 42px; }
   .topbar .btn { white-space: nowrap; padding: 6px 12px; }
   .section { padding: 56px 18px; } .section-parchment { padding: 60px 18px 70px; }
   .tag { font-size: .88rem; } .pitch { font-size: 1.45rem; }

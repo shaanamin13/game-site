@@ -12,7 +12,7 @@ window.SITE = {
   studio: "Tinderfox Games",
 
   // One line, used in the hero and the press kit.
-  pitch: "A cozy, funny pocket MMO where the lights are going out, and you carry the fire back.",
+  pitch: "A cozy pocket MMO where the lights are going out, and you carry the fire back.",
 
   // Joining the playtest takes two links, no form: the tester group (its settings must say "Anyone on the web can join"),
   // then the Google Play test page. The group link signs people in first and opens the group's About page: its main page

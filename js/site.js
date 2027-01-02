@@ -96,3 +96,13 @@
     clearTimeout(tt); tt = setTimeout(function () { t.classList.remove("show"); }, 2600);
   }
 })();
+
+// The home page's small logo waits until the big one has scrolled under the top bar.
+(function () {
+  var small = document.querySelector(".brand.tucked"), big = document.querySelector(".hero .logo-art");
+  if (!small) return;
+  if (!big || !window.IntersectionObserver) { small.classList.remove("tucked"); return; }
+  new IntersectionObserver(function (seen) {
+    small.classList.toggle("tucked", seen[seen.length - 1].isIntersecting);
+  }, { rootMargin: "-60px 0px 0px 0px" }).observe(big);
+})();
